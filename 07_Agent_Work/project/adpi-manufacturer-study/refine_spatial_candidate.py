@@ -6,7 +6,7 @@ from shapely.geometry import shape,mapping
 from bsa.air_allocation import prepare
 from bsa.manufacturer_adpi import catalogue,lengths,screen
 from bsa.terminal_performance import calculate
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';out=B/'manufacturer-adpi-spatial-refinement';out.mkdir(exist_ok=False)
+P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';out=B/'manufacturer-adpi-spatial-refinement';out.mkdir(exist_ok=False)
 base=json.loads((B/'manufacturer-adpi-comparison/comparison.json').read_text())
 plan=json.loads(Path(base['plan']).read_text());task=next(t for t in plan['tasks'] if t['kind']=='air_allocation')
 source=Path(base['plan']).parent/task['project'];spec=json.loads(source.read_text());boundary_file=(source.parent/spec['boundary']).resolve()

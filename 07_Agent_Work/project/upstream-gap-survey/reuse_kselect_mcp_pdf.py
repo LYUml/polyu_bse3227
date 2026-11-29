@@ -7,8 +7,8 @@ import shutil
 from mcp import ClientSession
 from mcp.client.stdio import stdio_client,StdioServerParameters
 
-TOOLKIT=Path('C:/Users/lyuml-win/Desktop/k-select-agent-toolkit')
-PROJECT=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227')
+TOOLKIT=Path('C:/Users/username/Desktop/k-select-agent-toolkit')
+PROJECT=Path('C:/Users/username/Desktop/polyu_bse3227')
 OUT=PROJECT/'07_Agent_Work/runs/kselect-mcp-existing-minimum'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 

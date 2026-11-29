@@ -4,9 +4,9 @@ BSE3227: HVACR 1
 
 **Group 7**
 
-HUANG Celine 24034414D  ·   LUO Qianyu 24114977D  ·   LYU Mingliang 24099296D
+Anonymous Anonymous  ·   Anonymous Anonymous  ·   Anonymous Anonymous
 
-RIOBA Ann Muniko 24114901D  ·   XIE Jingxuan 24110957D
+Anonymous Anonymous  ·   Anonymous Anonymous
 
 ## 1. Introduction and design basis
 

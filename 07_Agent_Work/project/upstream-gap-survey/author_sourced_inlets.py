@@ -11,7 +11,7 @@ import ifcopenshell.validate
 from ifcopenshell.util import element,placement
 from bsa.solid_clash import from_mesh
 
-BASE=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs')
+BASE=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs')
 RUN=BASE/'rect-round-sourced-design';OUT=RUN/'analytic-inlet-assemblies';OUT.mkdir(exist_ok=False)
 SOURCE=BASE/'recentered-network-integrated/Supply Network.ifc'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

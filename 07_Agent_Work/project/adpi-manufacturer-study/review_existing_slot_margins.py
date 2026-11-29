@@ -4,7 +4,7 @@ from pathlib import Path
 from shapely.geometry import shape,Point,LineString
 from bsa.manufacturer_adpi import screen
 from fluids.numerics import interp
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');P=B/'07_Agent_Work';S=P/'runs/manufacturer-linear-slot-layout/frame-b-clearance-corrected'
+B=Path('C:/Users/username/Desktop/polyu_bse3227');P=B/'07_Agent_Work';S=P/'runs/manufacturer-linear-slot-layout/frame-b-clearance-corrected'
 R=P/'runs/adpi-existing-slot-margin-review';R.mkdir(exist_ok=False)
 load=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 allocation=load(S/'allocation.json');selection=load(S/'Selected Linear Slot Schedule.json');previous=load(S/'slot-count-event-sample-check.json')

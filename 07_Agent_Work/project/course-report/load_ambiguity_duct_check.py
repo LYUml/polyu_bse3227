@@ -1,7 +1,7 @@
 from pathlib import Path
 import csv,hashlib,json,math
 from bsa.duct_equivalent import calculate,select_sizes
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');source=B/'07_Agent_Work/runs/vav-recenter-design-reviewed/delivery/schedule/results.json';raw=source.read_bytes();data=json.loads(raw);R=B/'07_Agent_Work/runs/load-ambiguity-duct-check';R.mkdir(exist_ok=False)
+B=Path('C:/Users/username/Desktop/polyu_bse3227');source=B/'07_Agent_Work/runs/vav-recenter-design-reviewed/delivery/schedule/results.json';raw=source.read_bytes();data=json.loads(raw);R=B/'07_Agent_Work/runs/load-ambiguity-duct-check';R.mkdir(exist_ok=False)
 rows=[]
 for s in data['sections']:
  i=s['inputs'];q=i['flow_m3_s']/0.9;c=calculate(flow_m3_s=q,width_m=i['width_m'],height_m=i['height_m'],**data['air']);limits=s['limits'];fail=[k for k,v in limits.items() if c[k]>v]

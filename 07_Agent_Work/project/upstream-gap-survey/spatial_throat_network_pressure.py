@@ -6,7 +6,7 @@ from ifcopenshell.util import system
 from fluids.friction import friction_factor
 from bsa import duct_chain_analysis as paths,duct_fitting_data as fitting,source_pressure_ledger as ledger,source_tee_network as inventory
 
-BASE=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs')
+BASE=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs')
 RUN=BASE/'tee-throat-spatial-network';OUT=RUN/'pressure-reviewed';OUT.mkdir(exist_ok=False)
 IFC=RUN/'Supply Network.ifc';model=ifcopenshell.open(str(IFC))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

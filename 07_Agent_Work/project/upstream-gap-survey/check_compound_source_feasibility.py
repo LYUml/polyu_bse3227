@@ -2,7 +2,7 @@ import json,hashlib,math
 from pathlib import Path
 import numpy as np,ifcopenshell
 from ifcopenshell.util import placement,system
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'supported-transition-stages';O=B/'compound-source-feasibility';O.mkdir(exist_ok=False)
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'supported-transition-stages';O=B/'compound-source-feasibility';O.mkdir(exist_ok=False)
 spec=json.loads((B/'source-compound-junction-native/junction-spec.json').read_text());f=ifcopenshell.open(str(R/'Supply Network.ifc'));o=f.by_guid('3tK$ugPAvIAAusb9mKjQEp');world=placement.get_local_placement(o.ObjectPlacement);assert np.allclose(world[:3,3],spec['placement']['origin_m'],atol=1e-10,rtol=0)
 wall=o.Representation.Representations[0].Items[0];assert wall.Operator=='DIFFERENCE';cursor=wall.SecondOperand;branches=[]
 while cursor.is_a('IfcBooleanResult'):

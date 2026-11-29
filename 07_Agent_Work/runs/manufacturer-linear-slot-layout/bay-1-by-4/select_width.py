@@ -5,7 +5,7 @@ from shapely import union_all
 from shapely.geometry import shape,Point,LineString
 from fluids.numerics import interp
 from bsa.manufacturer_adpi import screen
-base=Path(r'C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work');out=base/'runs/manufacturer-linear-slot-layout/bay-1-by-4';pdf=base/'project/adpi-manufacturer-study/linear-slot-source/1900 Supply Performance.pdf';reader=PdfReader(pdf);tables={}
+base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');out=base/'runs/manufacturer-linear-slot-layout/bay-1-by-4';pdf=base/'project/adpi-manufacturer-study/linear-slot-source/1900 Supply Performance.pdf';reader=PdfReader(pdf);tables={}
 for width,page in [('0.5',0),('0.75',3),('1.0',6),('1.5',9)]:
  rows=[]
  for line in reader.pages[page].extract_text().splitlines():

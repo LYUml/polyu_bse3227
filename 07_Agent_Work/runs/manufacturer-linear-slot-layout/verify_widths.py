@@ -1,6 +1,6 @@
 import fitz,json
 from pathlib import Path
-base=Path(r'C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work');out=base/'runs/manufacturer-linear-slot-layout/boundary-corrected';r=json.loads((out/'width-selection.json').read_text());doc=fitz.open(base/'project/adpi-manufacturer-study/linear-slot-source/1900 Supply Performance.pdf');n=0
+base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');out=base/'runs/manufacturer-linear-slot-layout/boundary-corrected';r=json.loads((out/'width-selection.json').read_text());doc=fitz.open(base/'project/adpi-manufacturer-study/linear-slot-source/1900 Supply Performance.pdf');n=0
 for width,table in r['tables'].items():
  words=doc[table['pdf_page']-1].get_text('words'); shifted=table['pdf_page'] in (1,7); qlo,qhi=(280,300) if shifted else (260,280);anchors=sorted([w for w in words if qlo<w[0]<qhi and w[4].isdigit()],key=lambda w:w[1])
  # first five horizontal rows are one-slot; next five are two-slot.

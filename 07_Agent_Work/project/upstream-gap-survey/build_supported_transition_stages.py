@@ -4,7 +4,7 @@ import numpy as np,ifcopenshell,ifcopenshell.api as api
 from ifcopenshell.util import placement,system
 from bsa.rectangular_transition import run
 from bsa.rectangular_tee_transitions import relative_placement
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');O=B/'supported-transition-stages';O.mkdir(exist_ok=False);S=B/'compact-branch-stages';source=S/'Supply Network.ifc';original=ifcopenshell.open(str(source));requests=json.loads((S/'pressure-reviewed/maximum/fitting-data.json').read_text())['data_requests'];cases=[]
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');O=B/'supported-transition-stages';O.mkdir(exist_ok=False);S=B/'compact-branch-stages';source=S/'Supply Network.ifc';original=ifcopenshell.open(str(source));requests=json.loads((S/'pressure-reviewed/maximum/fitting-data.json').read_text())['data_requests'];cases=[]
 for request in requests:
  if request['status']!='source_data_required' or not request['transition_geometry']:continue
  guid=request['product_guid'];obj=original.by_guid(guid);world=placement.get_local_placement(obj.ObjectPlacement);z=world[:3,2];pin=original.by_guid(request['inlet_port_guid']);pout=original.by_guid(request['outlet_port_guid']);assert pin.Name=='start' and pout.Name=='end';oldend=placement.get_local_placement(pout.ObjectPlacement)[:3,3];a,b=[request['transition_geometry'][k] for k in ['inlet_section_m','outlet_section_m']];dw,dh=[v-w for v,w in zip(a,b)];assert min(dw,dh)>0 and abs(dw-dh)>1e-6;mid=[b[0]+dh,a[1]] if dw>dh else [a[0],b[1]+dw];folders=[];distance=0

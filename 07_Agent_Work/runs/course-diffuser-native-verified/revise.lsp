@@ -1,4 +1,4 @@
-(if (= (strcase (vl-string-translate (chr 92) "/" (strcat (getvar "DWGPREFIX") (getvar "DWGNAME")))) (strcase "C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/course-diffuser-native-verified/Supply Air Distribution.dwg"))
+(if (= (strcase (vl-string-translate (chr 92) "/" (strcat (getvar "DWGPREFIX") (getvar "DWGNAME")))) (strcase "C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/course-diffuser-native-verified/Supply Air Distribution.dwg"))
  (progn
 (setvar "FILEDIA" 0) (setvar "CMDDIA" 0)
 (command "_.MOVE" (handent "8E45") "" "0,0,0" "0.000000000,-150.000000000,0")

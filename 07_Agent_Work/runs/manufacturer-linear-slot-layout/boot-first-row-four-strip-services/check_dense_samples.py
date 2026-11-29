@@ -5,7 +5,7 @@ from shapely import union_all
 from shapely.geometry import shape,Point,LineString
 from fluids.numerics import interp
 from bsa.manufacturer_adpi import screen
-base=Path(r'C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work');out=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';pdf=base/'project/adpi-manufacturer-study/linear-slot-source/1900 Supply Performance.pdf';reader=PdfReader(pdf);tables={}
+base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');out=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';pdf=base/'project/adpi-manufacturer-study/linear-slot-source/1900 Supply Performance.pdf';reader=PdfReader(pdf);tables={}
 for width,page in [('0.5',0),('0.75',3),('1.0',6),('1.5',9)]:
  rows=[]
  for line in reader.pages[page].extract_text().splitlines():
@@ -16,7 +16,7 @@ for width,page in [('0.5',0),('0.75',3),('1.0',6),('1.5',9)]:
   tables[f'{width}inch-{slots}slots']=dict(slot_width_inch=width,slots=slots,pdf_page=page+1,rows=[dict(zip(['flow_L_s_m','static_Pa','T075_m','T050_m','T025_m'],map(float,[v[i] for i in [13,14,20,22,24]]))) for v in selected])
 
 a=json.loads((out/'allocation.json').read_text());d=json.loads((out/'finite-slot-diagnostic.json').read_text());curves=json.loads((base/'runs/manufacturer-type4-native-curves/curves.json').read_text());results=[]
-boundary=shape(json.loads(Path('C:\\Users\\lyuml-win\\Desktop\\polyu_bse3227\\07_Agent_Work\\project\\bse3227-column-row-candidate\\office-boundary.geojson').read_text()))
+boundary=shape(json.loads(Path('C:\\Users\\username\\Desktop\\polyu_bse3227\\07_Agent_Work\\project\\bse3227-column-row-candidate\\office-boundary.geojson').read_text()))
 for t,g in zip(a['terminals'],d['results']):
  assert t['id']==g['id'];attempts=[]
  # Geometry is independent of catalogue flow domain: use maximum-case rays, present for all current positions.

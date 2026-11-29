@@ -1,6 +1,6 @@
 from pathlib import Path
 import fitz,json,hashlib
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');W=P/'current-course-kselect-all-conditions'
+P=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');W=P/'current-course-kselect-all-conditions'
 records=json.loads((W/'batch-complete.json').read_text())['records'];checks=0;pins=[]
 for r in records:
  folder=Path(r['folder']);pdf=folder/'performance.pdf';before=hashlib.sha256(pdf.read_bytes()).hexdigest();assert before==r['pdf_sha256']

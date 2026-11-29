@@ -1,6 +1,6 @@
 param([string]$Provider="Microsoft.ACE.OLEDB.12.0",[string]$Database="Master32.pr2",[string]$Tag="ace32")
 $ErrorActionPreference="Stop"
-$base="C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/manufacturer-vav-boundary-source"
+$base="C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/manufacturer-vav-boundary-source"
 $databasePath=Join-Path $base $Database
 $conn=New-Object -ComObject ADODB.Connection
 $result=$null

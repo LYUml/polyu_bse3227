@@ -9,13 +9,13 @@
 |  Based on Windows porting (2.0.x v4) by Symscape: http://www.symscape.com   |
 \*---------------------------------------------------------------------------*/
 Build  : 12-8e8552546d20
-Exec   : C:/Users/lyuml-win/Desktop/building-services-agent/tools/bluecfd-runtime-files/app/OpenFOAM-12/platforms/mingw_w64Gcc122DPInt32Opt/bin/foamRun.exe -case C:\Users\lyuml-win\Desktop\polyu_bse3227\07_Agent_Work\runs\openfoam-pressure-verification\plenum-family-1-extended-mapped-startup -solver incompressibleFluid
+Exec   : C:/Users/username/Desktop/building-services-agent/tools/bluecfd-runtime-files/app/OpenFOAM-12/platforms/mingw_w64Gcc122DPInt32Opt/bin/foamRun.exe -case C:\Users\username\Desktop\polyu_bse3227\07_Agent_Work\runs\openfoam-pressure-verification\plenum-family-1-extended-mapped-startup -solver incompressibleFluid
 Date   : Nov 17 2026
 Time   : 07:24:22
-Host   : "LYUML-WIN"
+Host   : "username"
 PID    : 13888
 I/O    : uncollated
-Case   : C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification/plenum-family-1-extended-mapped-startup
+Case   : C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification/plenum-family-1-extended-mapped-startup
 nProcs : 1
 SigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
 fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
@@ -167,29 +167,29 @@ Generating stack trace...
 
 Backtrace:
 	ZN10StackTraceC1Ev [0x7ffc61f21805+0x25]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\ThirdParty-12\platforms\mingw_w64Gcc122DPInt32\lib\libstack_trace.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\ThirdParty-12\platforms\mingw_w64Gcc122DPInt32\lib\libstack_trace.dll
 	ZN4Foam5error10printStackERNS_7OstreamE [0x7ffba141c0dc+0x23c]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
 	ZN4Foam5error5abortEv [0x7ffba1186138+0x298]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
 	ZNK4Foam15functionObjects11fieldValues17surfaceFieldValue11filterFieldIdEENS_3tmpINS_5FieldIT_EEEERKNS_14GeometricFieldIS6_NS_12fvPatchFieldENS_7volMeshEEE [0x7ffb9946c203+0x1d3]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libfieldFunctionObjects.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libfieldFunctionObjects.dll
 	ZNK4Foam15functionObjects11fieldValues17surfaceFieldValue14getFieldValuesIdEENS_3tmpINS_5FieldIT_EEEERKNS_4wordE [0x7ffb9946dcd3+0xe3]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libfieldFunctionObjects.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libfieldFunctionObjects.dll
 	ZN4Foam15functionObjects11fieldValues17surfaceFieldValue5writeEv [0x7ffb990e202e+0xc2e]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libfieldFunctionObjects.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libfieldFunctionObjects.dll
 	ZN4Foam15functionObjects11timeControl5writeEv [0x7ffba12781fa+0xaa]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
 	ZN4Foam18functionObjectList5startEv [0x7ffba126ba92+0xc2]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
 	ZNK4Foam4Time3runEv [0x7ffba127b205+0x155]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
 	(No symbol) [0x7ff7f9bc438b]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\foamRun.exe
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\foamRun.exe
 	(No symbol) [0x7ff7f9bc12ee]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\foamRun.exe
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\foamRun.exe
 	(No symbol) [0x7ff7f9bc1406]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\foamRun.exe
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\foamRun.exe
 	BaseThreadInitThunk [0x7ffc7d0ce8d7+0x17]
 		 module: C:\WINDOWS\System32\KERNEL32.DLL
 	RtlUserThreadStart [0x7ffc7efe8d9c+0x2c]

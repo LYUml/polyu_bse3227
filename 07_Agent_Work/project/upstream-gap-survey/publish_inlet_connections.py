@@ -1,7 +1,7 @@
 """Publish checked local inlet assemblies and exact upstream editable CAD sources."""
 import hashlib,html,json,shutil
 from pathlib import Path
-ROOT=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');BASE=ROOT/'07_Agent_Work/runs/rect-round-cadquery'
+ROOT=Path('C:/Users/username/Desktop/polyu_bse3227');BASE=ROOT/'07_Agent_Work/runs/rect-round-cadquery'
 RUN=BASE/'analytic-inlet-assemblies';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 native=json.loads((RUN/'author-review.json').read_text());caps=json.loads((RUN/'independent-review.json').read_text())
 review=json.loads((RUN/'assembly-review.json').read_text());plot=json.loads((RUN/'drawing-sections/native/native-verification.json').read_text())
@@ -9,7 +9,7 @@ common=json.loads((BASE/'kernel-common-validated/kernel-review.json').read_text(
 old=json.loads((BASE/'kernel-csg/kernel-review.json').read_text())
 assert sha(RUN/'VAV Inlet Assemblies.ifc')==native['ifc_sha256']==caps['ifc_sha256']==review['ifc_sha256']
 for a,b in zip(common['results'],old['results']):assert a['id']==b['id'] and a['brep_sha256']==b['brep_sha256'] and a['STEP_reimport_units_pass']
-agent=Path('C:/Users/lyuml-win/Desktop/building-services-agent')
+agent=Path('C:/Users/username/Desktop/building-services-agent')
 assert sha(agent/'src/bsa/cadquery_rect_round.py')==common['worker_sha256']
 assert plot['native_reopen_pass'] and plot['plot']['pdf_reference_pass']
 target=ROOT/'03_Design_Drawings/Connection_Layout/VAV_Inlet_Connections';target.mkdir(exist_ok=False)

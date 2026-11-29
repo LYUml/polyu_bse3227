@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from bsa.obstacle_boxes import append
 
-ROOT=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227')
+ROOT=Path('C:/Users/username/Desktop/polyu_bse3227')
 BASE=ROOT/'07_Agent_Work/runs'
 SOURCE=BASE/'recentered-network-integrated/Supply Network.ifc'
 INLETS=BASE/'vav-manufacturer-capacity/inlet-revision.json'

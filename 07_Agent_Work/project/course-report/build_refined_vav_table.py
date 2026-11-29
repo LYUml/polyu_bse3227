@@ -4,7 +4,7 @@ import ezdxf
 from bsa.vav_schedule import rows_from,author,cells,HEADERS
 from bsa.duct_sheet_native import run
 from bsa.native_cad import DEFAULT_EXE
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');I=B/'07_Agent_Work/runs/course-refined-report-inputs'
+B=Path('C:/Users/username/Desktop/polyu_bse3227');I=B/'07_Agent_Work/runs/course-refined-report-inputs'
 R=B/'07_Agent_Work/runs/course-refined-vav-table';R.mkdir(exist_ok=False)
 a=json.loads((I/'allocation.json').read_text());t={x['id']:x for x in a['terminals']};centres=json.loads((I/'vav-centres.json').read_text());groups=list(csv.DictReader((I/'VAV Connection Schedule.csv').open()))
 review=dict(groups=[])

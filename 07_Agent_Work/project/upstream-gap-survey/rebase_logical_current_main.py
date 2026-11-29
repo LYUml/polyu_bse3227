@@ -5,7 +5,7 @@ import numpy as np,ifcopenshell,ifcopenshell.api as api
 from ifcopenshell.util import placement,system
 from bsa.rectangular_tee_transitions import relative_placement
 from bsa.duct_fitting_chain import shape_hash
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'logical-equipment-network/Supply Air Logical Network.ifc';MAIN=B/'recentered-cross-network/Supply Network.ifc';OLDMAIN=B/'equal-cross-compound-core-candidate/Supply Network.ifc';O=B/'recentered-logical-supply-network';O.mkdir(exist_ok=False)
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'logical-equipment-network/Supply Air Logical Network.ifc';MAIN=B/'recentered-cross-network/Supply Network.ifc';OLDMAIN=B/'equal-cross-compound-core-candidate/Supply Network.ifc';O=B/'recentered-logical-supply-network';O.mkdir(exist_ok=False)
 m=ifcopenshell.open(str(S));old=ifcopenshell.open(str(S));lib=ifcopenshell.open(str(MAIN));parent=ifcopenshell.open(str(OLDMAIN));fits=json.loads((B/'recentered-cross-network/downstream-reuse-audit/adapter-fit.json').read_text())
 remove=[o.GlobalId for o in parent.by_type('IfcDistributionElement') if not (o.Name.endswith('-INLET-TRANSITION') or o.Name.endswith('-ROUND-LEAD'))];assert len(remove)==124
 retained={o.GlobalId:shape_hash(o) for o in m.by_type('IfcDistributionElement') if o.GlobalId not in remove};assert len(retained)==480

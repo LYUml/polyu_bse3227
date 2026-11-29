@@ -12,7 +12,7 @@ from bsa.rectangular_tee_transitions import relative_placement
 from bsa import source_tee_network as inventory,source_compound_network as network,source_network_analysis as analysis
 from bsa.duct_fitting_chain import shape_hash,properties
 
-ROOT=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work')
+ROOT=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work')
 OLD=ROOT/'runs/reduced-branch-network-reviewed'
 LOCAL=ROOT/'runs/recentered-local-fittings'
 PLAN=ROOT/'runs/vav-recenter-friction-compensated'

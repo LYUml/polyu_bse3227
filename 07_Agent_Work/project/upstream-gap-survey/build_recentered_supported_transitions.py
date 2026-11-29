@@ -4,7 +4,7 @@ import numpy as np,ifcopenshell,ifcopenshell.api as api
 from ifcopenshell.util import placement,system
 from bsa.rectangular_transition import run
 from bsa.rectangular_tee_transitions import relative_placement
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');O=B/'recentered-supported-transition-network';O.mkdir(exist_ok=False);S=B/'recentered-transition-stage-candidates';source=S/'Supply Network.ifc';original=ifcopenshell.open(str(source));fitting_data=json.loads((S/'pressure/maximum/fitting-data.json').read_text());bad={r['product_guid'] for r in json.loads((S/'pressure/maximum/pressure-ledger.json').read_text())['missing_evidence_by_outlet_coverage'] if r['predefined_type']=='TRANSITION'};requests=[r for r in fitting_data['data_requests'] if r['product_guid'] in bad];cases=[]
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');O=B/'recentered-supported-transition-network';O.mkdir(exist_ok=False);S=B/'recentered-transition-stage-candidates';source=S/'Supply Network.ifc';original=ifcopenshell.open(str(source));fitting_data=json.loads((S/'pressure/maximum/fitting-data.json').read_text());bad={r['product_guid'] for r in json.loads((S/'pressure/maximum/pressure-ledger.json').read_text())['missing_evidence_by_outlet_coverage'] if r['predefined_type']=='TRANSITION'};requests=[r for r in fitting_data['data_requests'] if r['product_guid'] in bad];cases=[]
 
 for request in requests:
  if request['status']!='source_data_required' or not request['transition_geometry']:continue

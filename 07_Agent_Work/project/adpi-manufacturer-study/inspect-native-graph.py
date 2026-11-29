@@ -1,5 +1,5 @@
 import fitz,json
-p=fitz.open(r"C:\Users\lyuml-win\Desktop\polyu_bse3227\07_Agent_Work\project\adpi-manufacturer-study\GRD_Engineering.pdf")[10]
+p=fitz.open(r"C:\Users\username\Desktop\polyu_bse3227\07_Agent_Work\project\adpi-manufacturer-study\GRD_Engineering.pdf")[10]
 print("PAGE",p.rect)
 for i,d in enumerate(p.get_drawings()):
  r=d["rect"]

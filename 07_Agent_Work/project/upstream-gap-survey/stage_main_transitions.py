@@ -5,7 +5,7 @@ import numpy as np,ifcopenshell,ifcopenshell.api as api
 from ifcopenshell.util import placement,system
 from bsa.rectangular_transition import run
 from bsa.rectangular_tee_transitions import relative_placement
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');O=B/'staged-main-transitions';O.mkdir(exist_ok=False)
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');O=B/'staged-main-transitions';O.mkdir(exist_ok=False)
 GUIDS=['2S6vsh9WvK7QxoNkNqHEuL','0V2LoAkZ5G5gS9d5BbC$m4'];S=B/'sourced-inlet-network';source=S/'Supply Network.ifc';original=ifcopenshell.open(str(source));cases=[]
 for index,guid in enumerate(GUIDS):
  obj=original.by_guid(guid);world=placement.get_local_placement(obj.ObjectPlacement);z=world[:3,2];pin=next(p for p in system.get_ports(obj) if p.FlowDirection=='SINK');pout=next(p for p in system.get_ports(obj) if p.FlowDirection=='SOURCE');oldend=placement.get_local_placement(pout.ObjectPlacement)[:3,3]

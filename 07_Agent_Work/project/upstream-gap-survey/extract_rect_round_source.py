@@ -1,7 +1,7 @@
 """Crosscheck visually read protected source cells against native PDF words."""
 import fitz,json,hashlib
 from pathlib import Path
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work')
+P=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work')
 source=P/'project/full-network-transition-study/ashrae2021.pdf'
 words=fitz.open(source)[21].get_text('words')
 headers=sorted([w for w in words if 355<w[0]<374 and 120<w[1]<590 and w[4] in ['1','2','5','10','20','50']],key=lambda w:w[1])

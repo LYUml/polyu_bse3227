@@ -4,7 +4,7 @@ from pypdf import PdfReader
 import ifcopenshell,ifcopenshell.api,ifcopenshell.validate
 from ifcopenshell.util.element import get_psets
 from bsa.vav_operating_basis import calculate,TABLE,SOURCE_SHA256
-A=Path('C:/Users/lyuml-win/Desktop/building-services-agent');P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');R=P/'07_Agent_Work/runs/logical-equipment-network';O=R/'manufacturer-equipment-baseline';O.mkdir(exist_ok=False);source=R/'Supply Air Logical Network.ifc';pdf=P/'07_Agent_Work/project/upstream-gap-survey/SDIOM-manufacturer.pdf';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();assert sha(pdf)==SOURCE_SHA256
+A=Path('C:/Users/username/Desktop/building-services-agent');P=Path('C:/Users/username/Desktop/polyu_bse3227');R=P/'07_Agent_Work/runs/logical-equipment-network';O=R/'manufacturer-equipment-baseline';O.mkdir(exist_ok=False);source=R/'Supply Air Logical Network.ifc';pdf=P/'07_Agent_Work/project/upstream-gap-survey/SDIOM-manufacturer.pdf';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();assert sha(pdf)==SOURCE_SHA256
 text=PdfReader(pdf).pages[16].extract_text()
 assert 'TABLE 6.A' in text and 'damper fully  open' in text
 for size,rows in TABLE.items():

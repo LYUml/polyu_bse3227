@@ -1,6 +1,6 @@
 from pathlib import Path
 import re,json,gmsh,math
-c=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification/plenum-family-1-resolution-core-relocated');m=c/'constant/polyMesh'
+c=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification/plenum-family-1-resolution-core-relocated');m=c/'constant/polyMesh'
 gmsh.initialize();gmsh.option.setNumber('General.Terminal',0);gmsh.open(str(c/'air-exterior-gmsh22.msh'));tags,flat,_=gmsh.model.mesh.getNodes();source=[tuple(float(x) for x in flat[i:i+3]) for i in range(0,len(flat),3)];gmsh.finalize()
 t=(m/'points').read_text();start=re.search(r'\n(\d+)\s*\n\(',t);assert start;points=[tuple(map(float,x.split())) for x in re.findall(r'\(([^()]+)\)',t[start.end():])];assert len(points)==int(start[1])==len(source);assert len(set(points))==len(points);index={tuple(round(x,12) for x in q):q for q in source};assert len(index)==len(source);assert len({tuple(round(x,12) for x in q) for q in points})==len(points);coordinate_error=max(abs(q[j]-index[tuple(round(x,12) for x in q)][j]) for q in points for j in range(3));assert coordinate_error<=1e-12
 f=(m/'faces').read_text();start=re.search(r'\n(\d+)\s*\n\(',f);faces=[tuple(map(int,x.split())) for _,x in re.findall(r'(\d+)\(([^()]*)\)',f[start.end():])];assert len(faces)==int(start[1]);areas={}

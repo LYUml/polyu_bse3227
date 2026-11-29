@@ -1,7 +1,7 @@
 from pathlib import Path
 import csv,json,math,subprocess,time,hashlib
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';out=B/'current-course-kselect-all-conditions';out.mkdir(exist_ok=False)
-exe=Path('C:/Users/lyuml-win/Desktop/k-select-agent-toolkit/.venv/Scripts/k-select.exe')
+P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';out=B/'current-course-kselect-all-conditions';out.mkdir(exist_ok=False)
+exe=Path('C:/Users/username/Desktop/k-select-agent-toolkit/.venv/Scripts/k-select.exe')
 rows=list(csv.DictReader((P/'05_Calculations/Connection_Layout/Diffuser Course Ratio Check.csv').open()))
 cfms=sorted({math.floor(float(r['flow_L_s'])*2.118880003289315+.5) for r in rows})
 reused={331:B/'current-course-kselect-critical-maximum',107:B/'current-course-kselect-critical-minimum'}

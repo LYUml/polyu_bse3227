@@ -5,7 +5,7 @@ from bsa.air_allocation import prepare
 from bsa.duct_schedule import run as duct_run
 from bsa.manufacturer_adpi import catalogue
 from bsa.terminal_performance import calculate
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');P=B/'07_Agent_Work';R=P/'runs/course-sourced-load-candidate';R.mkdir(exist_ok=False)
+B=Path('C:/Users/username/Desktop/polyu_bse3227');P=B/'07_Agent_Work';R=P/'runs/course-sourced-load-candidate';R.mkdir(exist_ok=False)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 source=P/'runs/course-refined-report-inputs/allocation.json';old=json.loads(source.read_text())
 boundary=P/'project/bse3227-column-row-candidate/office-boundary.geojson';geo=json.loads(boundary.read_text())

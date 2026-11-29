@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,shutil,hashlib,os,subprocess,time,sys
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');kind=sys.argv[1];assert kind in ('baseline','extended')
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');kind=sys.argv[1];assert kind in ('baseline','extended')
 source_name,initial=('plenum-family-1-initialized-residence','0.25') if kind=='baseline' else ('plenum-family-1-extended-face-pressure-startup','0.255')
 s=B/source_name;o=B/('plenum-family-1-boundary-comparison-'+kind);o.mkdir(exist_ok=False);sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 pins={str(p.relative_to(s)):sha(p) for f in ('constant','system',initial) for p in (s/f).rglob('*') if p.is_file()}

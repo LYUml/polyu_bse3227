@@ -4,7 +4,7 @@ import numpy as np,ifcopenshell,ifcopenshell.geom
 from ifcopenshell.util import placement
 from bsa.duct_fitting_chain import value
 from bsa.source_pressure_ledger import calculate
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'logical-equipment-network';oldp=B/'three-dimensional-outlet-candidate/Shared Supply and Outlet Connections.ifc';newp=R/'Supply Air Logical Network.ifc';old=ifcopenshell.open(str(oldp));m=ifcopenshell.open(str(newp));integration=json.loads((R/'integration.json').read_text());settings=ifcopenshell.geom.settings();settings.set(settings.USE_WORLD_COORDS,True);ids={r[k] for r in integration['records'] for k in ['vav_guid','plenum_guid']}
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'logical-equipment-network';oldp=B/'three-dimensional-outlet-candidate/Shared Supply and Outlet Connections.ifc';newp=R/'Supply Air Logical Network.ifc';old=ifcopenshell.open(str(oldp));m=ifcopenshell.open(str(newp));integration=json.loads((R/'integration.json').read_text());settings=ifcopenshell.geom.settings();settings.set(settings.USE_WORLD_COORDS,True);ids={r[k] for r in integration['records'] for k in ['vav_guid','plenum_guid']}
 for obj in m.by_type('IfcElement'):
  prev=old.by_guid(obj.GlobalId);assert value(obj.Representation)==value(prev.Representation) and np.array_equal(placement.get_local_placement(obj.ObjectPlacement),placement.get_local_placement(prev.ObjectPlacement))
 for g in ids:

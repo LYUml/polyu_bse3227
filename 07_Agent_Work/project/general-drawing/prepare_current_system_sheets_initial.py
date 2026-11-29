@@ -18,7 +18,7 @@ from bsa.three_phase_drawing import DOT_SHA256
 parser = argparse.ArgumentParser()
 parser.add_argument('--graphviz', required=True)
 args = parser.parse_args()
-P = Path('C:/Users/lyuml-win/Desktop/polyu_bse3227')
+P = Path('C:/Users/username/Desktop/polyu_bse3227')
 B = P / '07_Agent_Work/runs'
 O = B / 'current-source-system-diagrams'
 source = B / 'recentered-open-plenum-network/Supply Air Open Plenum Reviewed.ifc'

@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from shapely.geometry import shape
-base=Path(r'C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/frame-b-clearance-corrected';a=json.loads((p/'allocation.json').read_text());s=json.loads((p/'Selected Linear Slot Schedule.json').read_text());f=json.loads((p/'Frame B Footprint Check.json').read_text());assert f['all_inside'] and not f['intersections'];b=shape(json.loads((base/'project/bse3227-column-row-candidate/office-boundary.geojson').read_text()));entities=[];blocks={};src='Source boundary SHA c64f5b2d; explicit service-cell candidate; manufacturer1900 direct4ft tables and conditional Frame B dimensions'
+base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/frame-b-clearance-corrected';a=json.loads((p/'allocation.json').read_text());s=json.loads((p/'Selected Linear Slot Schedule.json').read_text());f=json.loads((p/'Frame B Footprint Check.json').read_text());assert f['all_inside'] and not f['intersections'];b=shape(json.loads((base/'project/bse3227-column-row-candidate/office-boundary.geojson').read_text()));entities=[];blocks={};src='Source boundary SHA c64f5b2d; explicit service-cell candidate; manufacturer1900 direct4ft tables and conditional Frame B dimensions'
 def add(kind,id,layer,classification='assumed',**kw):entities.append(dict(kind=kind,id=id,layer=layer,source=src,classification=classification,**kw))
 for i,ring in enumerate([b.exterior,*b.interiors]):add('polyline',f'boundary-{i}','BOUNDARY','secondary_transcription',points=[list(x) for x in list(ring.coords)[:-1]],closed=True)
 for i,t in enumerate(a['terminals']):

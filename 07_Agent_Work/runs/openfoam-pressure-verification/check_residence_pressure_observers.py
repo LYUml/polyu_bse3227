@@ -1,7 +1,7 @@
 from pathlib import Path
 import re,json,math,hashlib,sys
 import numpy as np
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');c=B/'plenum-family-1-initialized-residence';time=sys.argv[1] if len(sys.argv)>1 else '0.005'
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');c=B/'plenum-family-1-initialized-residence';time=sys.argv[1] if len(sys.argv)>1 else '0.005'
 def block(text,name):
  m=re.search(r'\b'+re.escape(name)+r'\s*\{',text[text.index('boundaryField'):]);assert m
  offset=text.index('boundaryField');start=offset+m.end();level=1

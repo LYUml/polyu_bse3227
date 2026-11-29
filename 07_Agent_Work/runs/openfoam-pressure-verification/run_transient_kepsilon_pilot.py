@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,hashlib,shutil,re,math,os,subprocess,time
 from bsa.openfoam_mesh_review import assess_check_mesh
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');assert Path(os.environ['BSA_PROJECT_ROOT']).resolve()==P.resolve()
+P=Path('C:/Users/username/Desktop/polyu_bse3227');assert Path(os.environ['BSA_PROJECT_ROOT']).resolve()==P.resolve()
 B=P/'07_Agent_Work/runs/openfoam-pressure-verification';source=B/'plenum-family-1-local-feature-hex-trial';out=B/'plenum-family-1-transient-kepsilon-pilot'
 assert not out.exists();out.mkdir()
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

@@ -14,9 +14,9 @@ from bsa.manufacturer_adpi import catalogue
 from bsa.terminal_performance import calculate
 from fluids.numerics import interp
 
-ROOT=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227')
-TOOLKIT=Path('C:/Users/lyuml-win/Desktop/k-select-agent-toolkit')
-AGENT=Path('C:/Users/lyuml-win/Desktop/building-services-agent')
+ROOT=Path('C:/Users/username/Desktop/polyu_bse3227')
+TOOLKIT=Path('C:/Users/username/Desktop/k-select-agent-toolkit')
+AGENT=Path('C:/Users/username/Desktop/building-services-agent')
 WORK=ROOT/'07_Agent_Work';OUT=WORK/'runs/terminal-pressure-source-envelope-reviewed'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 CFM_TO_LPS=D('.3048')**3*1000/60

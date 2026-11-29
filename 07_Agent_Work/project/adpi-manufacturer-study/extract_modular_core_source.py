@@ -1,7 +1,7 @@
 from pathlib import Path
 from pypdf import PdfReader
 import json,hashlib
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');S=P/'07_Agent_Work/project/adpi-manufacturer-study/modular-core-source';B=P/'07_Agent_Work/runs';O=B/'manufacturer-modular-core-source';O.mkdir(exist_ok=False)
+P=Path('C:/Users/username/Desktop/polyu_bse3227');S=P/'07_Agent_Work/project/adpi-manufacturer-study/modular-core-source';B=P/'07_Agent_Work/runs';O=B/'manufacturer-modular-core-source';O.mkdir(exist_ok=False)
 pdf=S/'124051240_PerformanceData.pdf';d=PdfReader(pdf);one=[];multi=[]
 for i,p in enumerate(d.pages):
  count=25 if i<2 else 34

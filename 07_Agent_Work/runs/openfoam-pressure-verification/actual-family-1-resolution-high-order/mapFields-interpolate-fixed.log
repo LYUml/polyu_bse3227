@@ -9,21 +9,21 @@
 |  Based on Windows porting (2.0.x v4) by Symscape: http://www.symscape.com   |
 \*---------------------------------------------------------------------------*/
 Build  : 12-8e8552546d20
-Exec   : C:/Users/lyuml-win/Desktop/building-services-agent/tools/bluecfd-runtime-files/app/OpenFOAM-12/platforms/mingw_w64Gcc122DPInt32Opt/bin/mapFields.exe -case . -consistent -sourceTime 1050 -mapMethod interpolate -noFunctionObjects ../actual-family-1-design-flow-cold-upwind
+Exec   : C:/Users/username/Desktop/building-services-agent/tools/bluecfd-runtime-files/app/OpenFOAM-12/platforms/mingw_w64Gcc122DPInt32Opt/bin/mapFields.exe -case . -consistent -sourceTime 1050 -mapMethod interpolate -noFunctionObjects ../actual-family-1-design-flow-cold-upwind
 Date   : Nov 16 2026
 Time   : 20:00:25
-Host   : "LYUML-WIN"
+Host   : "username"
 PID    : 15896
 I/O    : uncollated
-Case   : C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification/actual-family-1-resolution-high-order
+Case   : C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification/actual-family-1-resolution-high-order
 nProcs : 1
 SigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
 fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
 allowSystemOperations : Allowing user-supplied system call operations
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
-Source: "C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification" "actual-family-1-design-flow-cold-upwind"
-Target: "C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification" "actual-family-1-resolution-high-order"
+Source: "C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification" "actual-family-1-design-flow-cold-upwind"
+Target: "C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification" "actual-family-1-resolution-high-order"
 Mapping method: interpolate
 
 Create databases as time

@@ -3,7 +3,7 @@ from decimal import Decimal
 import json,re,hashlib,csv,math
 import numpy as np
 from bsa.openfoam_transient import read_samples,difference,window_statistics
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();cases={};series={}
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();cases={};series={}
 q=json.loads((B/'plenum-family-1-transient-kepsilon-pilot/pilot-inputs.json').read_text())['flow_m3_s']
 for kind in ('baseline','extended'):
  c=B/('plenum-family-1-boundary-comparison-'+kind);run=json.loads((c/'native-run-review.json').read_text());assert run['returncode']==0 and run['end_U_exists'];policy=json.loads((c/'comparison-policy.json').read_text());src=B/policy['source_case'];assert all(sha(src/p)==h for p,h in policy['source_sha256'].items())

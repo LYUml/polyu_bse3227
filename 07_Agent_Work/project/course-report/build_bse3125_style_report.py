@@ -6,7 +6,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from pypdf import PdfReader,PdfWriter
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');R=B/'07_Agent_Work/runs/course-report-bse3125-style';R.mkdir(exist_ok=False)
+B=Path('C:/Users/username/Desktop/polyu_bse3227');R=B/'07_Agent_Work/runs/course-report-bse3125-style';R.mkdir(exist_ok=False)
 paths={'online':B/'05_Calculations/Connection_Layout/Online Ductulator Check.csv','ratios':B/'05_Calculations/Connection_Layout/Diffuser Course Ratio Check.csv','ducts':B/'05_Calculations/Connection Layout Duct Sizing.csv','vav':B/'05_Calculations/Connection_Layout/VAV Connection Schedule.csv','plan':B/'03_Design_Drawings/Connection_Layout/Supply Air Distribution.pdf','allocation':B/'07_Agent_Work/runs/vav-recenter-design-reviewed/delivery/allocation/allocation.json'}
 paths['flex_budget']=B/'07_Agent_Work/runs/current-flex-length-budget/review.json'
 paths['hk_flex_design']=B/'05_Calculations/Connection_Layout/Flexible Connection Design Budget.json'

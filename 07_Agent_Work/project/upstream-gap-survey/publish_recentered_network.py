@@ -9,8 +9,8 @@ import shutil
 import ifcopenshell
 from bsa.duct_fitting_chain import shape_hash
 
-ROOT=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227')
-AGENT=Path('C:/Users/lyuml-win/Desktop/building-services-agent')
+ROOT=Path('C:/Users/username/Desktop/polyu_bse3227')
+AGENT=Path('C:/Users/username/Desktop/building-services-agent')
 WORK=ROOT/'07_Agent_Work';RUN=WORK/'runs/recentered-network-integrated'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 native=json.loads((RUN/'drawing/native/native-verification.json').read_text())

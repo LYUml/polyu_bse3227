@@ -7,7 +7,7 @@ import ezdxf
 from bsa.source_network_drawing import project
 from bsa.ifc_native import run
 
-RUN=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/vav-finite-placement')
+RUN=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/vav-finite-placement')
 IFC=RUN/'model.ifc';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 review=json.loads((RUN/'native-review.json').read_text());assert sha(IFC)==review['ifc_sha256']
 placement=json.loads((RUN/'placement.json').read_text())

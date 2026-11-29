@@ -1,8 +1,8 @@
 """Reuse verified K-Select CLI and one exact pilot; stop on any native failure."""
 import json,csv,math,time,subprocess,hashlib
 from pathlib import Path
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');P=B/'07_Agent_Work';R=P/'runs/course-load150-kselect-conditions';R.mkdir(exist_ok=False)
-cli=Path('C:/Users/lyuml-win/Desktop/k-select-agent-toolkit/.venv/Scripts/k-select.exe')
+B=Path('C:/Users/username/Desktop/polyu_bse3227');P=B/'07_Agent_Work';R=P/'runs/course-load150-kselect-conditions';R.mkdir(exist_ok=False)
+cli=Path('C:/Users/username/Desktop/k-select-agent-toolkit/.venv/Scripts/k-select.exe')
 source=P/'runs/course-sourced-load-candidate/Diffuser Course Ratio Check.csv';rows=list(csv.DictReader(source.open()))
 cfms=sorted({math.floor(float(r['flow_L_s'])*2.118880003289315+.5) for r in rows});started=time.time();records=[]
 for cfm in cfms:

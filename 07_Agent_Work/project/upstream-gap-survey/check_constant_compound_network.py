@@ -4,7 +4,7 @@ import ifcopenshell,ifcopenshell.geom,ifcopenshell.validate
 from ifcopenshell.util import system
 from bsa.source_network_analysis import prescribed_flows
 from bsa.solid_clash import overlaps
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'constant-compound-core-candidate';p=R/'Supply Network.ifc';m=ifcopenshell.open(str(p));integration=json.loads((R/'integration.json').read_text());old=json.loads((B/'supported-transition-stages/flow-review.json').read_text());owned={o.GlobalId:[p.GlobalId for p in system.get_ports(o)] for o in m.by_type('IfcDistributionElement')};dirs={p.GlobalId:p.FlowDirection for p in m.by_type('IfcDistributionPort')};links=[(r.RelatingPort.GlobalId,r.RelatedPort.GlobalId) for r in m.by_type('IfcRelConnectsPorts')];assert (len(owned),len(dirs),len(links))==(163,345,162);cases={}
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'constant-compound-core-candidate';p=R/'Supply Network.ifc';m=ifcopenshell.open(str(p));integration=json.loads((R/'integration.json').read_text());old=json.loads((B/'supported-transition-stages/flow-review.json').read_text());owned={o.GlobalId:[p.GlobalId for p in system.get_ports(o)] for o in m.by_type('IfcDistributionElement')};dirs={p.GlobalId:p.FlowDirection for p in m.by_type('IfcDistributionPort')};links=[(r.RelatingPort.GlobalId,r.RelatedPort.GlobalId) for r in m.by_type('IfcRelConnectsPorts')];assert (len(owned),len(dirs),len(links))==(163,345,162);cases={}
 for name,case in old['cases'].items():
  expected=copy.deepcopy(case['port_flows'])
  for row in integration['cases']:

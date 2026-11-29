@@ -2,7 +2,7 @@ import json,hashlib
 from pathlib import Path
 import numpy as np,ifcopenshell,ifcopenshell.geom,trimesh,ezdxf
 from bsa.ifc_native import run
-R=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/equal-cross-compound-core-candidate');O=R/'details';O.mkdir(exist_ok=False);p=R/'Supply Network.ifc';m=ifcopenshell.open(str(p));review=json.loads((R/'transition-source-review.json').read_text());core=m.by_guid('3tK$ugPAvIAAusb9mKjQEp');objects=[core]+[m.by_guid(r['product_guid']) for r in review['records']];origin=np.array([86.5,35.58058400000001,0.]);s=ifcopenshell.geom.settings();s.set(s.USE_WORLD_COORDS,True);meshes={}
+R=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/equal-cross-compound-core-candidate');O=R/'details';O.mkdir(exist_ok=False);p=R/'Supply Network.ifc';m=ifcopenshell.open(str(p));review=json.loads((R/'transition-source-review.json').read_text());core=m.by_guid('3tK$ugPAvIAAusb9mKjQEp');objects=[core]+[m.by_guid(r['product_guid']) for r in review['records']];origin=np.array([86.5,35.58058400000001,0.]);s=ifcopenshell.geom.settings();s.set(s.USE_WORLD_COORDS,True);meshes={}
 for o in objects:
  shape=ifcopenshell.geom.create_shape(s,o);meshes[o.GlobalId]=trimesh.Trimesh(vertices=np.array(shape.geometry.verts).reshape(-1,3),faces=np.array(shape.geometry.faces).reshape(-1,3),process=False)
 doc=ezdxf.new('R2018');doc.units=6;doc.appids.new('BSA_IFC');ms=doc.modelspace()

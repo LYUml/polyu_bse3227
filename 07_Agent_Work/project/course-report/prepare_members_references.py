@@ -5,9 +5,9 @@ import io
 import tokenize
 from pathlib import Path
 
-B = Path('C:/Users/lyuml-win/Desktop/polyu_bse3227')
+B = Path('C:/Users/username/Desktop/polyu_bse3227')
 P = B/'07_Agent_Work/project/course-report'
-source = Path('C:/Users/lyuml-win/Desktop/polyu_bse3125/04_Report/Private/group-details.json')
+source = Path('C:/Users/username/Desktop/polyu_bse3125/04_Report/Private/group-details.json')
 group = json.loads(source.read_text(encoding='utf-8'))
 private = P/'Private'
 private.mkdir(exist_ok=True)

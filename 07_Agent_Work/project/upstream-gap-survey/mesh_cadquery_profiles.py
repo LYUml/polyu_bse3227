@@ -6,7 +6,7 @@ import numpy as np
 from OCP.BRepTools import BRepTools
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
 
-RUN=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/rect-round-cadquery')
+RUN=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/rect-round-cadquery')
 OUT=RUN/'compact-meshes';OUT.mkdir(exist_ok=False)
 cases=json.loads((RUN/'input.json').read_text())['cases'];groups={};records=[]
 for row in cases:

@@ -3,7 +3,7 @@ import csv,json,hashlib,math
 from pathlib import Path
 from shapely.geometry import shape,Point
 
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227')
+B=Path('C:/Users/username/Desktop/polyu_bse3227')
 R=B/'07_Agent_Work/runs/course-diffuser-fixed-service-checked';R.mkdir(exist_ok=False)
 source=B/'07_Agent_Work/runs/course-diffuser-position-screen/axis1_-0.15.json'
 candidate=json.loads(source.read_text());baseline=B/'07_Agent_Work/runs/vav-recenter-design-reviewed/delivery/allocation/allocation.json'

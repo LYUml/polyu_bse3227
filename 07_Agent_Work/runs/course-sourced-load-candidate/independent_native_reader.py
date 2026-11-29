@@ -1,6 +1,6 @@
 from pathlib import Path
 import fitz,json,hashlib,math
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';W=B/'course-load150-kselect-conditions'
+P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';W=B/'course-load150-kselect-conditions'
 manifest=json.loads((W/'batch-complete.json').read_text());records=[];checks=0
 for record in manifest['records']:
  folder=Path(record['folder']);result=json.loads((folder/'result.json').read_text());pdf=folder/'performance.pdf'

@@ -5,7 +5,7 @@ import ifcopenshell
 from ifcopenshell.util import system
 from bsa.source_network_analysis import prescribed_flows
 
-BASE=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs')
+BASE=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs')
 RUN=BASE/'reduced-cross-network';path=RUN/'Supply Network.ifc';model=ifcopenshell.open(str(path))
 source=BASE/'bullhead-area-network-reviewed/flow-review.json';old=json.loads(source.read_text())
 owned={o.GlobalId:[p.GlobalId for p in system.get_ports(o)] for o in model.by_type('IfcDistributionElement')}

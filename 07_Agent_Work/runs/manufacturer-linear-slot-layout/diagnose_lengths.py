@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from fluids.numerics import interp
-p=Path(r'C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/manufacturer-linear-slot-layout/uniform-main-15-rows');a=json.loads((p/'allocation.json').read_text());r=json.loads((p/'slot-count-selection-33-samples.json').read_text());result=[]
+p=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/manufacturer-linear-slot-layout/uniform-main-15-rows');a=json.loads((p/'allocation.json').read_text());r=json.loads((p/'slot-count-selection-33-samples.json').read_text());result=[]
 for t,v in zip(a['terminals'],r['results']):
  if v['best']['all_checks_pass']:continue
  options=[]

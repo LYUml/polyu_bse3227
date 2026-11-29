@@ -12,7 +12,7 @@ from bsa.duct_fitting_chain import shape_hash
 from bsa.duct_fitting_data import prepare,calculate
 from bsa.source_pressure_ledger import calculate as ledger
 
-ROOT=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work')
+ROOT=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work')
 RUN=ROOT/'runs/inlet-integrated-network';OLD=ROOT/'runs/reduced-branch-network-reviewed'
 OUT=RUN/'pressure-trimmed-rectangle-reviewed';OUT.mkdir(exist_ok=False)
 model=ifcopenshell.open(str(RUN/'trimmed-source.ifc'));prior=ifcopenshell.open(str(OLD/'Supply Network.ifc'))

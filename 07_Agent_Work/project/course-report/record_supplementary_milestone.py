@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,hashlib
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');A=Path('C:/Users/lyuml-win/Desktop/building-services-agent');R=B/'07_Agent_Work/runs/course-report-supplementary-load'
+B=Path('C:/Users/username/Desktop/polyu_bse3227');A=Path('C:/Users/username/Desktop/building-services-agent');R=B/'07_Agent_Work/runs/course-report-supplementary-load'
 read=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 review=read(R/'review.json');review.update(anonymous_first16_pages_pixel_identical=True,appendix_IEEE_references_verified=True,main_coursework_selection='189W/m2 total,0.9sensible,80outlets,20VAV,47sections,600mm/8inch1400family',supplementary_native_conditions=48,supplementary_independent_scalar_checks=2352,supplementary_native_ratio_range=[1.0770514854263322,2.6972680154821953],supplementary_native_reopen_and_plot_visual_review=True,goal_stage='Ready for user review under explicit retained-coursework/appendix-only direction; no automatic expansion',agent_full_goal_complete=False)
 for directory in [B/'05_Calculations/Supplementary_Load_Study',A/'docs/evidence']:

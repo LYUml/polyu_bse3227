@@ -3,7 +3,7 @@ from pathlib import Path
 from collections import Counter
 from fluids.numerics import interp
 from shapely.geometry import shape
-base=Path(r'C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/frame-b-clearance-corrected';a=json.loads((p/'allocation.json').read_text());r=json.loads((p/'slot-count-selection-33-samples.json').read_text());e=json.loads((p/'slot-count-event-sample-check.json').read_text());rows=[]
+base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/frame-b-clearance-corrected';a=json.loads((p/'allocation.json').read_text());r=json.loads((p/'slot-count-selection-33-samples.json').read_text());e=json.loads((p/'slot-count-event-sample-check.json').read_text());rows=[]
 for index,(t,v,w) in enumerate(zip(a['terminals'],r['results'],e['results']),1):
  chosen=v['best']['slot_width_inch'];assert next(x for x in w['attempts'] if x['slot_width_inch']==chosen)['all_checks_pass'];table=r['tables'][chosen];data=table['rows'];cases={}
  for label,key in [('maximum','maximum_flow_L_s'),('minimum','minimum_flow_L_s')]:

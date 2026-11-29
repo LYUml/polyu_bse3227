@@ -9,13 +9,13 @@
 |  Based on Windows porting (2.0.x v4) by Symscape: http://www.symscape.com   |
 \*---------------------------------------------------------------------------*/
 Build  : 12-8e8552546d20
-Exec   : C:/Users/lyuml-win/Desktop/building-services-agent/tools/bluecfd-runtime-files/app/OpenFOAM-12/platforms/mingw_w64Gcc122DPInt32Opt/bin/blockMesh.exe -case C:\Users\lyuml-win\Desktop\polyu_bse3227\07_Agent_Work\runs\openfoam-pressure-verification\official-pitzDailySteady -dict C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-reference-additions\app\OpenFOAM-12\tutorials\resources\blockMesh\pitzDaily
+Exec   : C:/Users/username/Desktop/building-services-agent/tools/bluecfd-runtime-files/app/OpenFOAM-12/platforms/mingw_w64Gcc122DPInt32Opt/bin/blockMesh.exe -case C:\Users\username\Desktop\polyu_bse3227\07_Agent_Work\runs\openfoam-pressure-verification\official-pitzDailySteady -dict C:\Users\username\Desktop\building-services-agent\tools\bluecfd-reference-additions\app\OpenFOAM-12\tutorials\resources\blockMesh\pitzDaily
 Date   : Nov 16 2026
 Time   : 17:59:17
-Host   : "LYUML-WIN"
+Host   : "username"
 PID    : 18760
 I/O    : uncollated
-Case   : C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification/official-pitzDailySteady
+Case   : C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification/official-pitzDailySteady
 nProcs : 1
 SigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
 fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
@@ -24,12 +24,12 @@ allowSystemOperations : Allowing user-supplied system call operations
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 Create time
 
-Reading "C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-reference-additions\app\OpenFOAM-12\tutorials\resources\blockMesh\pitzDaily"
+Reading "C:\Users\username\Desktop\building-services-agent\tools\bluecfd-reference-additions\app\OpenFOAM-12\tutorials\resources\blockMesh\pitzDaily"
 
 
 
 --> FOAM FATAL ERROR: 
-Cannot find file "system/C:/Users/lyuml-win/Desktop/building-services-agent/tools/bluecfd-reference-additions/app/OpenFOAM-12/tutorials/resources/blockMesh/pitzDaily"
+Cannot find file "system/C:/Users/username/Desktop/building-services-agent/tools/bluecfd-reference-additions/app/OpenFOAM-12/tutorials/resources/blockMesh/pitzDaily"
 
 
     From function int main(int, char**)

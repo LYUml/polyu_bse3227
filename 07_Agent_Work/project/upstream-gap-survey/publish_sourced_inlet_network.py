@@ -5,8 +5,8 @@ import numpy as np
 import ezdxf,ifcopenshell
 from ifcopenshell.util import placement
 
-ROOT=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');RUN=ROOT/'07_Agent_Work/runs/sourced-inlet-network'
-AGENT=Path('C:/Users/lyuml-win/Desktop/building-services-agent')
+ROOT=Path('C:/Users/username/Desktop/polyu_bse3227');RUN=ROOT/'07_Agent_Work/runs/sourced-inlet-network'
+AGENT=Path('C:/Users/username/Desktop/building-services-agent')
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 integration=json.loads((RUN/'integration.json').read_text());caps=json.loads((RUN/'native-cap-review.json').read_text())
 flow=json.loads((RUN/'flow-review.json').read_text());raw=json.loads((RUN/'raw-clash/clash.json').read_text())

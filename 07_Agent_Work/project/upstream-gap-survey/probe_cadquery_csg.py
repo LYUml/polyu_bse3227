@@ -9,7 +9,7 @@ from ifcopenshell.util.element import replace_attribute
 from bsa.circular_geometry import configure
 from bsa.solid_clash import from_mesh
 
-OUT=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/rect-round-cadquery/csg-probe')
+OUT=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/rect-round-cadquery/csg-probe')
 model=api.run('project.create_file',version='IFC4');api.run('root.create_entity',model,ifc_class='IfcProject',name='CadQuery CSG source probe')
 api.run('unit.assign_unit',model,units=[api.run('unit.add_si_unit',model,unit_type='LENGTHUNIT')])
 context=api.run('context.add_context',model,context_type='Model')

@@ -2,7 +2,7 @@ import json,hashlib
 from pathlib import Path
 import ezdxf
 from bsa.ifc_native import run
-R=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/constant-height-tee-network');O=R/'details';p=O/'Constant Height Branch Details.dxf';d=ezdxf.readfile(p);d.layers.new('BSA_SECTION_REFERENCE')
+R=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/constant-height-tee-network');O=R/'details';p=O/'Constant Height Branch Details.dxf';d=ezdxf.readfile(p);d.layers.new('BSA_SECTION_REFERENCE')
 for e in d.modelspace():
  if e.dxf.layer=='DETAIL_REFERENCE':e.dxf.layer='BSA_SECTION_REFERENCE'
 d.saveas(p);sheet=json.loads((O/'sheet.json').read_text());sheet['reference_layer']='BSA_SECTION_REFERENCE';(O/'sheet.json').write_text(json.dumps(sheet,indent=2));n=run(p,O/'sheet.json',O/'native');counts={}

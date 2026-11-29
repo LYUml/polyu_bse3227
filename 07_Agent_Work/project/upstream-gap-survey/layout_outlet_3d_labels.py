@@ -5,7 +5,7 @@ from shapely.geometry import LineString,Point,box
 from shapely.strtree import STRtree
 from ezdxf.path import make_path
 from bsa.cad_text_layout import text_box
-R=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/three-dimensional-outlet-candidate');S=R/'drawing-reviewed';O=R/'drawing-readable-screened';O.mkdir(exist_ok=False);d=ezdxf.readfile(S/'Supply and Three Dimensional Branch Connections.dxf');ms=d.modelspace();projection=json.loads((S/'projection.json').read_text());markers={r['terminal']:np.array(ms.doc.entitydb[r['terminal_marker_handle']].dxf.center)[:2] for r in projection['records']}
+R=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/three-dimensional-outlet-candidate');S=R/'drawing-reviewed';O=R/'drawing-readable-screened';O.mkdir(exist_ok=False);d=ezdxf.readfile(S/'Supply and Three Dimensional Branch Connections.dxf');ms=d.modelspace();projection=json.loads((S/'projection.json').read_text());markers={r['terminal']:np.array(ms.doc.entitydb[r['terminal_marker_handle']].dxf.center)[:2] for r in projection['records']}
 for e in ms:
  if e.dxftype()=='LINE' and e.dxf.layer=='BSA_SECTION_REFERENCE':e.dxf.start=(2.,31.5,0.);e.dxf.end=(12.,31.5,0.)
  if e.dxftype()=='TEXT' and e.dxf.text=='10m reference':e.dxf.insert=(12.7,31.3,0.)

@@ -7,7 +7,7 @@ from bsa.rect_round_quantities import calculate
 from bsa.duct_fitting_data import lookup
 import bsa.rect_round_quantities as reader
 
-BASE=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs')
+BASE=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs')
 OUT=BASE/'rect-round-source-study';source=json.loads((OUT/'right-L1-L3.json').read_text())
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 table=dict(axes=[dict(quantity=k,values=source[a]) for k,a in [('Re_divided_by_1e4','Re_axis'),('L_over_D','L_over_D_axis'),('B','B_axis')]],coefficients=source['coefficients'])

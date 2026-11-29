@@ -5,7 +5,7 @@ from ifcopenshell.util import placement
 from shapely.geometry import LineString,box
 from bsa.solid_clash import from_mesh
 from bsa.ifc_native import run
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');R=P/'07_Agent_Work/runs/logical-equipment-network/stepped-cuff-joint-reviewed';O=R/'detail-reviewed';O.mkdir(exist_ok=False);p=R/'Supply Air Stepped Joint Candidate.ifc';s=json.loads((R/'review.json').read_text());rec=s['records'][0];m=ifcopenshell.open(str(p));air=[]
+P=Path('C:/Users/username/Desktop/polyu_bse3227');R=P/'07_Agent_Work/runs/logical-equipment-network/stepped-cuff-joint-reviewed';O=R/'detail-reviewed';O.mkdir(exist_ok=False);p=R/'Supply Air Stepped Joint Candidate.ifc';s=json.loads((R/'review.json').read_text());rec=s['records'][0];m=ifcopenshell.open(str(p));air=[]
 for kind in ['sleeve','bondlines']:
  d=np.load(R/(kind+'-native.npz'));solid=from_mesh((d['vertices'],d['faces']));vols=[]
  for y0,y1,diam in [(-rec['half_length_m']-.001,0,rec['upstream_ID_m']),(0,rec['half_length_m']+.001,rec['downstream_ID_m'])]:

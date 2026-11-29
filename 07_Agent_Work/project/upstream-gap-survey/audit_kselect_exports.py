@@ -9,7 +9,7 @@ from pypdf import PdfReader
 from bsa.terminal_performance import calculate
 
 ROOT=Path(__file__).resolve().parents[3]
-AGENT=Path('C:/Users/lyuml-win/Desktop/building-services-agent')
+AGENT=Path('C:/Users/username/Desktop/building-services-agent')
 OUT=ROOT/'07_Agent_Work/runs/kselect-export-audit'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 exports=[ROOT/'05_Calculations'/n for n in ['k-select sd-01 maximum.pdf','k-select 1400 performance.pdf']]

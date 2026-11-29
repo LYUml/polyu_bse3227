@@ -1,6 +1,6 @@
 import gmsh,json
 from pathlib import Path
-p=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/su2-pressure-verification/actual-native-air-domain');gmsh.initialize();gmsh.option.setNumber('General.Terminal',0);gmsh.option.setNumber('General.NumThreads',4);gmsh.model.add('layer-prototype');v=gmsh.model.occ.importShapes(str(p/'actual-air.brep'));gmsh.model.occ.synchronize();surfs=gmsh.model.getBoundary(v,oriented=False);gmsh.model.occ.remove(v,recursive=False);gmsh.model.occ.synchronize();gmsh.option.setNumber('Mesh.MeshSizeMax',.15);gmsh.option.setNumber('Mesh.MeshSizeMin',.035)
+p=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/su2-pressure-verification/actual-native-air-domain');gmsh.initialize();gmsh.option.setNumber('General.Terminal',0);gmsh.option.setNumber('General.NumThreads',4);gmsh.model.add('layer-prototype');v=gmsh.model.occ.importShapes(str(p/'actual-air.brep'));gmsh.model.occ.synchronize();surfs=gmsh.model.getBoundary(v,oriented=False);gmsh.model.occ.remove(v,recursive=False);gmsh.model.occ.synchronize();gmsh.option.setNumber('Mesh.MeshSizeMax',.15);gmsh.option.setNumber('Mesh.MeshSizeMin',.035)
 heights=[];h=0
 for i in range(22):h+=0.00001*1.3**i;heights.append(-h)
 try:

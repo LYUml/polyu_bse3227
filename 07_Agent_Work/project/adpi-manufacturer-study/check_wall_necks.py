@@ -2,7 +2,7 @@ from pathlib import Path
 import json,csv
 from bsa.manufacturer_adpi import catalogue,screen
 from bsa.terminal_performance import calculate
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';d=json.loads((B/'manufacturer-adpi-comparison/comparison.json').read_text());s=d['scenarios'][0]
+P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';d=json.loads((B/'manufacturer-adpi-comparison/comparison.json').read_text());s=d['scenarios'][0]
 curves=json.loads((B/'manufacturer-adpi-native-curves/curves.json').read_text());tables=catalogue(Path(d['performance_pdf']))
 f=list(Path(d['workflow']).glob('*/allocation.json'));assert len(f)==1
 flows={t['id']:t for t in json.loads(f[0].read_text())['terminals']}

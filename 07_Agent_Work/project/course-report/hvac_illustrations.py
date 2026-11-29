@@ -4,7 +4,7 @@ from reportlab.lib import colors
 import json
 from pathlib import Path as FilePath
 
-B=FilePath('C:/Users/lyuml-win/Desktop/polyu_bse3227')
+B=FilePath('C:/Users/username/Desktop/polyu_bse3227')
 blue=colors.HexColor('#206887');orange=colors.HexColor('#B55024')
 
 def outline(d,geometry,transform,stroke=colors.grey,fill=None,width=.5):

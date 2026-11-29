@@ -3,7 +3,7 @@ import json,hashlib
 import numpy as np,ifcopenshell,ifcopenshell.geom,trimesh
 from ifcopenshell.util.placement import get_local_placement
 from bsa.circular_geometry import configure
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work');R=B/'runs/recentered-constant-height-network';S=R/'Supply Network.ifc';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();sourcehash=sha(S)
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');R=B/'runs/recentered-constant-height-network';S=R/'Supply Network.ifc';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();sourcehash=sha(S)
 assert sourcehash==json.loads((R/'native-cap-review.json').read_text())['ifc_sha256']
 cases=json.loads((R/'integration.json').read_text())['cases'];model=ifcopenshell.open(str(S));settings=ifcopenshell.geom.settings();settings.set(settings.USE_WORLD_COORDS,True);configure(settings);views=[];rows=[]
 for i,c in enumerate(cases):

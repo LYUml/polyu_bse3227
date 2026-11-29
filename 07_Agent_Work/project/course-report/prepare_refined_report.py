@@ -2,7 +2,7 @@
 import csv,json,copy,math
 from pathlib import Path
 import ezdxf
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');P=B/'07_Agent_Work/project/course-report'
+B=Path('C:/Users/username/Desktop/polyu_bse3227');P=B/'07_Agent_Work/project/course-report'
 R=B/'07_Agent_Work/runs/course-refined-report-inputs';R.mkdir(exist_ok=False)
 read=lambda p:json.loads(p.read_text())
 fixed=read(B/'07_Agent_Work/runs/course-diffuser-fixed-service-checked/review.json')

@@ -2,7 +2,7 @@ from pathlib import Path
 import json,csv,hashlib,math
 from decimal import Decimal,localcontext
 from bsa.manufacturer_adpi import catalogue
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';W=B/'current-course-kselect-all-conditions';O=B/'current-course-kselect-review';O.mkdir(exist_ok=False)
+P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';W=B/'current-course-kselect-all-conditions';O=B/'current-course-kselect-review';O.mkdir(exist_ok=False)
 read=lambda p:json.loads(p.read_text(encoding='utf-8'));sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 batch=read(W/'batch-complete.json');independent=read(W/'independent-native-report-check.json');native={r['effective_cfm']:r for r in independent['records']}
 source=P/'05_Calculations/Connection_Layout/Diffuser Course Ratio Check.csv';rows=list(csv.DictReader(source.open()))

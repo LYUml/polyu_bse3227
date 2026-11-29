@@ -9,13 +9,13 @@
 |  Based on Windows porting (2.0.x v4) by Symscape: http://www.symscape.com   |
 \*---------------------------------------------------------------------------*/
 Build  : 12-8e8552546d20
-Exec   : C:/Users/lyuml-win/Desktop/building-services-agent/tools/bluecfd-runtime-files/app/OpenFOAM-12/platforms/mingw_w64Gcc122DPInt32Opt/bin/checkMesh.exe -case C:\Users\lyuml-win\Desktop\polyu_bse3227\07_Agent_Work\runs\openfoam-pressure-verification\main-native-import -allTopology -allGeometry
+Exec   : C:/Users/username/Desktop/building-services-agent/tools/bluecfd-runtime-files/app/OpenFOAM-12/platforms/mingw_w64Gcc122DPInt32Opt/bin/checkMesh.exe -case C:\Users\username\Desktop\polyu_bse3227\07_Agent_Work\runs\openfoam-pressure-verification\main-native-import -allTopology -allGeometry
 Date   : Nov 16 2026
 Time   : 17:52:57
-Host   : "LYUML-WIN"
+Host   : "username"
 PID    : 13416
 I/O    : uncollated
-Case   : C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification/main-native-import
+Case   : C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification/main-native-import
 nProcs : 1
 SigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
 fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
@@ -98,13 +98,13 @@ Generating stack trace...
 
 Backtrace:
 	ZN10StackTraceC1Ev [0x7ffc42fd1805+0x25]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\ThirdParty-12\platforms\mingw_w64Gcc122DPInt32\lib\libstack_trace.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\ThirdParty-12\platforms\mingw_w64Gcc122DPInt32\lib\libstack_trace.dll
 	ZN4Foam5error10printStackERNS_7OstreamE [0x7ffbaa30c0dc+0x23c]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
 	ZN4Foam6sigFpe13sigFpeHandlerEi [0x7ffbaa30c774+0x34]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libOpenFOAM.dll
 	(No symbol) [0x7ff7f3f028a2]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\checkMesh.exe
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\checkMesh.exe
 	_C_specific_handler [0x7ffc7df7bdaf+0x9f]
 		 module: C:\WINDOWS\System32\msvcrt.dll
 	0_chkstk [0x7ffc7f14796f+0x9f]
@@ -114,19 +114,19 @@ Backtrace:
 	KiUserExceptionDispatcher [0x7ffc7f1472ae+0x2e]
 		 module: C:\WINDOWS\SYSTEM32\ntdll.dll
 	ZN4Foam9meshCheck12faceSkewnessERKNS_13primitiveMeshERKNS_5FieldINS_6VectorIdEEEES9_S9_iRKS6_SB_ [0x7ffc3c181b78+0x138]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libmeshCheck.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libmeshCheck.dll
 	ZN4Foam9meshCheck12faceSkewnessERKNS_8polyMeshERKNS_5FieldINS_6VectorIdEEEES9_S9_S9_ [0x7ffc3c18ae1b+0x10b]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libmeshCheck.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libmeshCheck.dll
 	ZN4Foam9meshCheck17checkFaceSkewnessERKNS_8polyMeshEdbPNS_7HashSetIiNS_4HashIiEEEE [0x7ffc3c18c512+0x82]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libmeshCheck.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libmeshCheck.dll
 	ZN4Foam9meshCheck13checkGeometryERKNS_8polyMeshEbddRKNS_7autoPtrINS_13surfaceWriterEEERKNS4_INS_9setWriterEEE [0x7ffc3c1ad6e1+0xef1]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libmeshCheck.dll
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\lib\libmeshCheck.dll
 	(No symbol) [0x7ff7f3f05181]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\checkMesh.exe
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\checkMesh.exe
 	(No symbol) [0x7ff7f3f012ee]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\checkMesh.exe
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\checkMesh.exe
 	(No symbol) [0x7ff7f3f01406]
-		 module: C:\Users\lyuml-win\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\checkMesh.exe
+		 module: C:\Users\username\Desktop\building-services-agent\tools\bluecfd-runtime-files\app\OpenFOAM-12\platforms\mingw_w64Gcc122DPInt32Opt\bin\checkMesh.exe
 	BaseThreadInitThunk [0x7ffc7d0ce8d7+0x17]
 		 module: C:\WINDOWS\System32\KERNEL32.DLL
 	RtlUserThreadStart [0x7ffc7efe8d9c+0x2c]

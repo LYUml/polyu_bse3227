@@ -2,7 +2,7 @@ from pathlib import Path
 import json,re,hashlib,math,csv
 from decimal import Decimal
 import numpy as np
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');c=B/'plenum-family-1-initialized-residence'
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');c=B/'plenum-family-1-initialized-residence'
 receipt=json.loads((c/'native-run-review.json').read_text());assert receipt['returncode']==0 and receipt['final_U_exists']
 policy=json.loads((c/'residence-policy.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 source=B/'plenum-family-1-potential-outlet-reference';assert all(sha(source/p)==h for p,h in policy['source_inputs_sha256'].items())

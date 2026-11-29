@@ -6,7 +6,7 @@ import ifcopenshell
 from ifcopenshell.util import placement
 from bsa.obstacle_boxes import append
 
-BASE=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');RUN=BASE/'compact-branch-stages'
+BASE=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');RUN=BASE/'compact-branch-stages'
 SOURCE=RUN/'Supply Network.ifc';OLD=BASE/'vav-finite-placement/placement.json'
 LOCAL=BASE/'rect-round-sourced-design/analytic-inlet-assemblies/author-review.json'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

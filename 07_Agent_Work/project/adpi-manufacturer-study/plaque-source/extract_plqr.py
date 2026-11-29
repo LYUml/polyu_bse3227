@@ -2,7 +2,7 @@ from pathlib import Path
 import json,re
 from pypdf import PdfReader
 from bsa.terminal_performance import calculate
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');S=P/'07_Agent_Work/project/adpi-manufacturer-study/plaque-source';B=P/'07_Agent_Work/runs';t=PdfReader(S/'PLQ 5PLQ PLQR MiniCatalog.pdf').pages[14].extract_text();rows=[]
+P=Path('C:/Users/username/Desktop/polyu_bse3227');S=P/'07_Agent_Work/project/adpi-manufacturer-study/plaque-source';B=P/'07_Agent_Work/runs';t=PdfReader(S/'PLQ 5PLQ PLQR MiniCatalog.pdf').pages[14].extract_text();rows=[]
 for line in t.splitlines():
  parts=re.sub(r'^(?:(6|8|10|12|14|15)[\u201d"]|Dia\.)\s+','',line.strip()).split()
  if len(parts)!=25 or any(parts[i]!='-' for i in (5,7,15,17)):continue

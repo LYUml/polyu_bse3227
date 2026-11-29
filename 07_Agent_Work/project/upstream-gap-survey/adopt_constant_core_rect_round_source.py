@@ -7,7 +7,7 @@ from bsa.duct_fitting_chain import shape_hash
 from bsa.rect_round_quantities import calculate
 import bsa.rect_round_quantities as reader
 
-BASE=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs')
+BASE=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs')
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
 def apply(model,case,result,condition):

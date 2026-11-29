@@ -2,7 +2,7 @@ import json,hashlib
 from pathlib import Path
 import ezdxf
 from bsa.ifc_native import run
-R=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/equal-cross-compound-core-candidate');O=R/'details-readable';O.mkdir(exist_ok=False);doc=ezdxf.readfile(R/'details/Constant Junction Core Details.dxf');counts={}
+R=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/equal-cross-compound-core-candidate');O=R/'details-readable';O.mkdir(exist_ok=False);doc=ezdxf.readfile(R/'details/Constant Junction Core Details.dxf');counts={}
 for e in doc.modelspace():
  if e.dxftype()=='TEXT':e.dxf.height*=1.5;e.dxf.text=e.dxf.text.replace('1:20','1:30')
  if e.dxftype()=='LINE' and e.dxf.layer=='BSA_DETAIL_CUT':

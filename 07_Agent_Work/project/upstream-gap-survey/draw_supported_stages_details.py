@@ -4,7 +4,7 @@ import numpy as np,ifcopenshell,ifcopenshell.geom,trimesh,ezdxf
 from ifcopenshell.util.placement import get_local_placement
 from bsa.ifc_native import run
 from bsa.duct_transition_quantities import calculate
-R=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/supported-transition-stages');O=R/'details';O.mkdir(exist_ok=False);source=R/'Supply Network.ifc';m=ifcopenshell.open(str(source));cases=json.loads((R/'integration.json').read_text())['cases'];flows=json.loads((R/'flow-review.json').read_text());settings=ifcopenshell.geom.settings();settings.set(settings.USE_WORLD_COORDS,True);doc=ezdxf.new('R2018');doc.units=6;doc.appids.new('BSA_IFC');ms=doc.modelspace()
+R=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/supported-transition-stages');O=R/'details';O.mkdir(exist_ok=False);source=R/'Supply Network.ifc';m=ifcopenshell.open(str(source));cases=json.loads((R/'integration.json').read_text())['cases'];flows=json.loads((R/'flow-review.json').read_text());settings=ifcopenshell.geom.settings();settings.set(settings.USE_WORLD_COORDS,True);doc=ezdxf.new('R2018');doc.units=6;doc.appids.new('BSA_IFC');ms=doc.modelspace()
 for name in ['BSA_DETAIL_CUT','BSA_DETAIL_NOTES','BSA_SECTION_REFERENCE']:doc.layers.new(name)
 counts={};labels=[]
 for index,r in enumerate(cases):

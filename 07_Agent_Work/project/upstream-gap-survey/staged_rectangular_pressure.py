@@ -7,7 +7,7 @@ from bsa.rectangular_tee_profiles import sections
 from bsa.duct_fitting_chain import shape_hash
 from bsa.duct_fitting_data import prepare,calculate
 from bsa.source_pressure_ledger import calculate as ledger
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');RUN=B/'staged-main-transitions';OLD=B/'sourced-inlet-network';OUT=RUN/'rectangular-pressure-reviewed';OUT.mkdir(exist_ok=False)
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');RUN=B/'staged-main-transitions';OLD=B/'sourced-inlet-network';OUT=RUN/'rectangular-pressure-reviewed';OUT.mkdir(exist_ok=False)
 model=ifcopenshell.open(str(RUN/'Rectangular Source.ifc'));prior=ifcopenshell.open(str(OLD/'trimmed-source.ifc'))
 oldcase=json.loads((OLD/'pressure-trimmed-rectangle-reviewed/maximum/analysis.json').read_text());before=json.loads((OLD/'pressure-trimmed-rectangle-reviewed/maximum/fitting-data.json').read_text());canonical={p['port_guid']:[p['width_m'],p['height_m']] for r in before['data_requests'] for p in r['available_reference_ports']}
 basis=json.loads((OLD/'pressure-trimmed-rectangle-reviewed/basis.json').read_text());changes=json.loads((RUN/'integration.json').read_text())['cases']

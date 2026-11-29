@@ -1,7 +1,7 @@
 """Publish source-bound finite placement and revised inlet candidates."""
 import hashlib,json,shutil
 from pathlib import Path
-ROOT=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227')
+ROOT=Path('C:/Users/username/Desktop/polyu_bse3227')
 BASE=ROOT/'07_Agent_Work/runs';RUN=BASE/'vav-finite-placement'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 revision=json.loads((BASE/'vav-manufacturer-capacity/inlet-revision.json').read_text())
@@ -40,7 +40,7 @@ summary=dict(groups=20,casing_envelopes=20,inlet_reservations=20,both_side_acces
 check=ROOT/'05_Calculations/Connection_Layout/VAV_Equipment_Space_Check.json'
 assert not check.exists();check.write_text(json.dumps(dict(**summary,rows=revision['rows']),indent=2))
 (RUN/'delivery-review.json').write_text(json.dumps(summary,indent=2))
-agent=Path('C:/Users/lyuml-win/Desktop/building-services-agent')
+agent=Path('C:/Users/username/Desktop/building-services-agent')
 (agent/'docs/evidence/vav-equipment-space.json').write_text(json.dumps(summary,indent=2))
 (target/'Review scope.md').write_text('''# VAV equipment space study
 

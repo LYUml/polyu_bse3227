@@ -1,7 +1,7 @@
 import json,re,hashlib
 from pathlib import Path
 from pypdf import PdfReader
-base=Path(r'C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/frame-b-clearance-corrected';pdf=base/'project/adpi-manufacturer-study/linear-slot-source/1900 Boot Performance.pdf';reader=PdfReader(pdf);a=json.loads((p/'allocation.json').read_text());d=json.loads((p/'Boot Width Compatible Diagnostic.json').read_text());tables={};results=[]
+base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/frame-b-clearance-corrected';pdf=base/'project/adpi-manufacturer-study/linear-slot-source/1900 Boot Performance.pdf';reader=PdfReader(pdf);a=json.loads((p/'allocation.json').read_text());d=json.loads((p/'Boot Width Compatible Diagnostic.json').read_text());tables={};results=[]
 for t,v in zip(a['terminals'],d['results']):
  key=v['best']['slot_width_inch'];meta=d['tables'][key];page={.5:0,.75:4,1.:8}[float(meta['slot_width_inch'])]+meta['slots']-1
  if key not in tables:

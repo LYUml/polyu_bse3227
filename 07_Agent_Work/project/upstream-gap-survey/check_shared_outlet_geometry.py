@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np,ifcopenshell,ifcopenshell.geom,ifcopenshell.validate
 from ifcopenshell.util import placement,system
 from outlet_native_batches import bounds,body,matrix
-R=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/three-dimensional-outlet-candidate');p=R/'Supply and Outlet Connections.ifc';m=ifcopenshell.open(str(p));old=ifcopenshell.open(str(R/'Supply and Three Dimensional Outlet Candidate.ifc'));n=0
+R=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/three-dimensional-outlet-candidate');p=R/'Supply and Outlet Connections.ifc';m=ifcopenshell.open(str(p));old=ifcopenshell.open(str(R/'Supply and Three Dimensional Outlet Candidate.ifc'));n=0
 for port in m.by_type('IfcDistributionPort'):
  a=old.by_guid(port.GlobalId);assert port.Name==a.Name and port.FlowDirection==a.FlowDirection and system.get_port_element(port).GlobalId==system.get_port_element(a).GlobalId;assert np.array_equal(placement.get_local_placement(port.ObjectPlacement),placement.get_local_placement(a.ObjectPlacement));n+=1
 assert n==1147;links=lambda f:{r.GlobalId:(r.RelatingPort.GlobalId,r.RelatedPort.GlobalId) for r in f.by_type('IfcRelConnectsPorts')};assert links(m)==links(old) and len(links(m))==483

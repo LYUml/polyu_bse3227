@@ -2,7 +2,7 @@ from pathlib import Path
 import json,math,itertools
 import numpy as np,ifcopenshell,ifcopenshell.geom
 from ifcopenshell.util.placement import get_local_placement
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');P=B/'j-outlet-reducer-candidate-verified';m=ifcopenshell.open(str(P/'Candidate Round Reducers.ifc'));x=json.loads((P/'review.json').read_text());ids={r['product_guid'] for r in x['records']};bounds={};settings=ifcopenshell.geom.settings();settings.set(settings.USE_WORLD_COORDS,True)
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');P=B/'j-outlet-reducer-candidate-verified';m=ifcopenshell.open(str(P/'Candidate Round Reducers.ifc'));x=json.loads((P/'review.json').read_text());ids={r['product_guid'] for r in x['records']};bounds={};settings=ifcopenshell.geom.settings();settings.set(settings.USE_WORLD_COORDS,True)
 for e in m.by_type('IfcElement'):
  if not e.Representation:continue
  if not (e.is_a('IfcDistributionElement') or e.Name.endswith('CASING') or e.Name.startswith('CANDIDATE_VAV-')):continue

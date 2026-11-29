@@ -6,7 +6,7 @@ from shapely.geometry import shape
 from bsa.manufacturer_adpi import catalogue,lengths,screen,square_grid_envelope
 from bsa.terminal_performance import calculate
 from bsa.air_allocation import prepare
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');P=B/'07_Agent_Work/project';R=B/'07_Agent_Work/runs/adpi-current-all-panels';R.mkdir(exist_ok=False)
+B=Path('C:/Users/username/Desktop/polyu_bse3227');P=B/'07_Agent_Work/project';R=B/'07_Agent_Work/runs/adpi-current-all-panels';R.mkdir(exist_ok=False)
 perf=P/'bse3227-terminal-source/Krueger_1400_51400_Performance.pdf';guide=P/'adpi-manufacturer-study/GRD_Engineering.pdf'
 curves_path=B/'07_Agent_Work/runs/manufacturer-adpi-native-curves/curves.json';curves=json.loads(curves_path.read_text())
 allocation_path=B/'07_Agent_Work/runs/course-refined-report-inputs/allocation.json';allocation=json.loads(allocation_path.read_text())

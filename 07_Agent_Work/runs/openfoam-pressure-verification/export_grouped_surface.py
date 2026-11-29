@@ -1,6 +1,6 @@
 from pathlib import Path
 import gmsh,json,hashlib
-b=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');d=b/'plenum-family-1-native-hex-feasibility/constant/triSurface';(d/'air.obj').rename(d/'air-ungrouped-not-adopted.obj');gmsh.initialize();gmsh.option.setNumber('General.Terminal',0);gmsh.open(str(b/'plenum-family-1-balanced-core-optimized/air-exterior-gmsh22.msh'));tags,flat,_=gmsh.model.mesh.getNodes();xyz={int(n):tuple(map(float,flat[i*3:i*3+3])) for i,n in enumerate(tags)};groups={}
+b=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');d=b/'plenum-family-1-native-hex-feasibility/constant/triSurface';(d/'air.obj').rename(d/'air-ungrouped-not-adopted.obj');gmsh.initialize();gmsh.option.setNumber('General.Terminal',0);gmsh.open(str(b/'plenum-family-1-balanced-core-optimized/air-exterior-gmsh22.msh'));tags,flat,_=gmsh.model.mesh.getNodes();xyz={int(n):tuple(map(float,flat[i*3:i*3+3])) for i,n in enumerate(tags)};groups={}
 for dim,g in gmsh.model.getPhysicalGroups(2):
  name=gmsh.model.getPhysicalName(dim,g);rows=[]
  for entity in gmsh.model.getEntitiesForPhysicalGroup(dim,g):

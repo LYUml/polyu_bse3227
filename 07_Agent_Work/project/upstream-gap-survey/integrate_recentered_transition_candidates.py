@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np,ifcopenshell,ifcopenshell.api as api,ifcopenshell.validate
 from ifcopenshell.util import placement,system
 from bsa.rectangular_tee_transitions import relative_placement
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');O=B/'recentered-transition-stage-candidates';source=B/'recentered-network-integrated/Supply Network.ifc';cases=json.loads((O/'review.json').read_text())['cases']
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');O=B/'recentered-transition-stage-candidates';source=B/'recentered-network-integrated/Supply Network.ifc';cases=json.loads((O/'review.json').read_text())['cases']
 def revise(source,target):
  m=ifcopenshell.open(str(source));changes=[]
  for row in cases:

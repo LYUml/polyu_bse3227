@@ -1,7 +1,7 @@
 import json,re,hashlib
 from pathlib import Path
 from pypdf import PdfReader
-base=Path(r'C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';pdf=base/'project/adpi-manufacturer-study/linear-slot-source/1900 Boot Performance.pdf';reader=PdfReader(pdf);a=json.loads((p/'allocation.json').read_text());tables={}
+base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';pdf=base/'project/adpi-manufacturer-study/linear-slot-source/1900 Boot Performance.pdf';reader=PdfReader(pdf);a=json.loads((p/'allocation.json').read_text());tables={}
 for width,startpage in [(.5,0),(.75,4),(1.,8)]:
  for slots in [2,4]:
   page=startpage+slots-1;rows=[]

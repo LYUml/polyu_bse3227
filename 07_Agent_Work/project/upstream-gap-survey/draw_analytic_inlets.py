@@ -8,7 +8,7 @@ from bsa.source_network_drawing import project
 from bsa.circular_geometry import configure
 from bsa.ifc_native import run as native
 
-RUN=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/rect-round-cadquery/analytic-inlet-assemblies')
+RUN=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/rect-round-cadquery/analytic-inlet-assemblies')
 report=json.loads((RUN/'author-review.json').read_text());review=json.loads((RUN/'assembly-review.json').read_text())
 IFC=RUN/'VAV Inlet Assemblies.ifc';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert sha(IFC)==review['ifc_sha256']

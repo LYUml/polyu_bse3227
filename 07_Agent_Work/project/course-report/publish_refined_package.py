@@ -1,7 +1,7 @@
 """Publish only the audited package, keeping prior bytes in ignored provenance."""
 import json,csv,shutil,hashlib
 from pathlib import Path
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');R=B/'07_Agent_Work/runs';I=R/'course-refined-report-inputs'
+B=Path('C:/Users/username/Desktop/polyu_bse3227');R=B/'07_Agent_Work/runs';I=R/'course-refined-report-inputs'
 C=B/'05_Calculations/Connection_Layout';D=B/'03_Design_Drawings/Connection_Layout'
 archive=R/'course-refined-previous-delivery';archive.mkdir(exist_ok=False)
 read=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

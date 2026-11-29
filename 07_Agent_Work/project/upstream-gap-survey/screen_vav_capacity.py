@@ -5,7 +5,7 @@ from pathlib import Path
 from decimal import Decimal
 from pypdf import PdfReader
 
-ROOT = Path('C:/Users/lyuml-win/Desktop/polyu_bse3227')
+ROOT = Path('C:/Users/username/Desktop/polyu_bse3227')
 RUN = ROOT/'07_Agent_Work/runs/vav-manufacturer-capacity'
 PDF = RUN/'LMHS_MiniCatalog.pdf'
 SOURCE = ROOT/'07_Agent_Work/runs/recentered-vav-connection-schedule/review.json'

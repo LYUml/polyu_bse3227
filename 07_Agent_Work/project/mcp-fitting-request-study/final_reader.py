@@ -2,7 +2,7 @@ import asyncio,json,os,sys
 from pathlib import Path
 from mcp import ClientSession,StdioServerParameters
 from mcp.client.stdio import stdio_client
-here=Path(__file__).resolve().parent;root=Path(r'C:\Users\lyuml-win\Desktop\polyu_bse3227')
+here=Path(__file__).resolve().parent;root=Path(r'C:\Users\username\Desktop\polyu_bse3227')
 async def main():
  prior=json.loads((here/'summary.json').read_text());base=dict(out='07_Agent_Work/runs/mcp-native-fitting-analysis',record_sha256=prior['record_sha256'])
  params=StdioServerParameters(command=sys.executable,args=['-m','bsa.mcp_server'],cwd=str(Path.cwd()),env={**os.environ,'BSA_PROJECT_ROOT':str(root)})

@@ -1,6 +1,6 @@
 import fitz,json,re,hashlib
 from pathlib import Path
-P=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs/manufacturer-modular-core-source';S=P/'07_Agent_Work/project/adpi-manufacturer-study/modular-core-source'
+P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs/manufacturer-modular-core-source';S=P/'07_Agent_Work/project/adpi-manufacturer-study/modular-core-source'
 d=fitz.open(S/'124051240_PerformanceData.pdf');r=json.loads((B/'source-rows.json').read_text())['rows'];checks=0
 def number(s):return float(s)
 def triplet(s):return [float(x) for x in re.sub(r'\s','',s).split('-')]

@@ -5,7 +5,7 @@ import numpy as np,ezdxf
 from scipy.optimize import brentq
 from fluids.friction import friction_factor
 from bsa.duct_sheet_native import run as native
-B=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs');X=B/'j-outlet-candidate';O=B/'j-outlet-8in-routed-plan-labelled';O.mkdir(exist_ok=False)
+B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');X=B/'j-outlet-candidate';O=B/'j-outlet-8in-routed-plan-labelled';O.mkdir(exist_ok=False)
 source=X/'review.json';x=json.loads(source.read_text());rev=json.loads((B/'vav-recenter-friction-compensated/revision.json').read_text());allocation=Path(rev['workflow'])/'air-allocation/allocation.json';a=json.loads(allocation.read_text());terms={r['id']:r for r in a['terminals']};air=json.loads((B/'sourced-inlet-network/pressure-units-reviewed/maximum/analysis.json').read_text())['air'];print('air',air)
 reducer_path=B/'j-outlet-reducer-candidate-verified/review.json';reducer=json.loads(reducer_path.read_text());ends={r['plenum_outlet_id']:r['new_branch_origin_m'] for r in reducer['records']}
 for group in x['records']:

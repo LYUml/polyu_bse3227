@@ -5,10 +5,10 @@ from shapely import union_all
 from shapely.geometry import shape,Point,LineString
 from fluids.numerics import interp
 from bsa.manufacturer_adpi import screen
-base=Path(r'C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work');out=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';pdf=base/'project/adpi-manufacturer-study/linear-slot-source/1900 Boot Performance.pdf';tables=json.loads((out/'All Boot Domain Combinations.json').read_text())['tables']
+base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');out=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';pdf=base/'project/adpi-manufacturer-study/linear-slot-source/1900 Boot Performance.pdf';tables=json.loads((out/'All Boot Domain Combinations.json').read_text())['tables']
 
 a=json.loads((out/'allocation.json').read_text());d=json.loads((out/'finite-slot-diagnostic.json').read_text());curves=json.loads((base/'runs/manufacturer-type4-native-curves/curves.json').read_text());results=[]
-boundary=shape(json.loads(Path('C:\\Users\\lyuml-win\\Desktop\\polyu_bse3227\\07_Agent_Work\\project\\bse3227-column-row-candidate\\office-boundary.geojson').read_text()))
+boundary=shape(json.loads(Path('C:\\Users\\username\\Desktop\\polyu_bse3227\\07_Agent_Work\\project\\bse3227-column-row-candidate\\office-boundary.geojson').read_text()))
 for t,g in zip(a['terminals'],d['results']):
  assert t['id']==g['id'];attempts=[]
  # Geometry is independent of catalogue flow domain: use maximum-case rays, present for all current positions.

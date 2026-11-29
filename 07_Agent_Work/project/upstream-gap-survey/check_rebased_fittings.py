@@ -11,7 +11,7 @@ import numpy as np
 from bsa.interface_contacts import cap,matching
 from bsa.solid_clash import from_mesh
 
-ROOT=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work')
+ROOT=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work')
 RUN=ROOT/'runs/recentered-local-fittings'
 r=json.loads((RUN/'review.json').read_text())
 schedule=json.loads((ROOT/'runs/vav-recenter-friction-compensated/delivery/schedule/results.json').read_text())

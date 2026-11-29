@@ -1,6 +1,6 @@
 from pathlib import Path
 import shutil,json,hashlib,os,subprocess
-b=Path('C:/Users/lyuml-win/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');s=b/'actual-family-1-resolution-mixed-order';c=b/'actual-family-1-resolution-limited-gradient';c.mkdir()
+b=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');s=b/'actual-family-1-resolution-mixed-order';c=b/'actual-family-1-resolution-limited-gradient';c.mkdir()
 for d in ['constant','system']:shutil.copytree(s/d,c/d)
 (c/'0').mkdir();hashes={}
 for n in ['U','p','k','omega','nut']:
