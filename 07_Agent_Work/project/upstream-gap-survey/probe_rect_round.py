@@ -7,7 +7,7 @@ import ifcopenshell.geom
 import ifcopenshell.util.shape_builder as upstream
 import numpy as np
 
-BASE=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs')
+BASE=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs')
 OUT=BASE/'rect-round-upstream-probe';OUT.mkdir(exist_ok=False)
 revision=json.loads((BASE/'vav-manufacturer-capacity/inlet-revision.json').read_text())
 nodes={n['node']:n for n in json.loads((BASE/'recentered-vav-connection-schedule/revised-junction.json').read_text())['nodes']}

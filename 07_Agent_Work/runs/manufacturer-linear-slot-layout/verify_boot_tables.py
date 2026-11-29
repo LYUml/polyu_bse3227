@@ -1,6 +1,6 @@
 import fitz,json
 from pathlib import Path
-base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';r=json.loads((p/'All Boot Domain Combinations.json').read_text());d=fitz.open(base/'project/adpi-manufacturer-study/linear-slot-source/1900 Boot Performance.pdf');n=0
+base=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';r=json.loads((p/'All Boot Domain Combinations.json').read_text());d=fitz.open(base/'project/adpi-manufacturer-study/linear-slot-source/1900 Boot Performance.pdf');n=0
 for key,t in r['tables'].items():
  words=d[t['pdf_page']-1].get_text('words');q=sorted([w for w in words if 310<w[0]<330 and 130<w[1]<690 and w[4].isdigit()],key=lambda w:w[1]);assert len(q)==55
  start={6:5,8:20,10:35,12:45}[t['inlet_inch']]

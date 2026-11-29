@@ -3,7 +3,7 @@ import json,hashlib,csv,shutil,html
 from pathlib import Path
 import numpy as np,ezdxf,ifcopenshell
 from ifcopenshell.util.placement import get_local_placement
-C=Path('C:/Users/username/Desktop/polyu_bse3227');A=Path('C:/Users/username/Desktop/building-services-agent');R=C/'07_Agent_Work/runs/supported-transition-stages';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+C=(Path.home() / 'Desktop/polyu_bse3227');A=(Path.home() / 'Desktop/building-services-agent');R=C/'07_Agent_Work/runs/supported-transition-stages';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 i=json.loads((R/'integration.json').read_text());cap=json.loads((R/'native-cap-review.json').read_text());flow=json.loads((R/'flow-review.json').read_text());p=json.loads((R/'pressure-reviewed/review.json').read_text());raw=json.loads((R/'raw-clash/clash.json').read_text());space=json.loads((R/'equipment-space/sync-review.json').read_text());casings=json.loads((R/'equipment-space/casing-intersection-review.json').read_text());native=json.loads((R/'drawing/native/native-verification.json').read_text());independent=json.loads((R/'independent-source-review.json').read_text());schema=json.loads((R/'schema-review.json').read_text())
 assert sha(A/'src/bsa/duct_transition_quantities.py')==independent['native_reader_sha256']
 source=R/'Supply Network.ifc';assert sha(source)==i['ifc_sha256']==cap['ifc_sha256']==flow['ifc_sha256']==p['ifc_sha256']==independent['ifc_sha256'];assert raw['inputs'][str(source)]==sha(source);assert raw['intersection_pair_count']==0 and raw['clearance_violation_pair_count']==157;assert schema['errors']==0 and cap['interface_count']==157

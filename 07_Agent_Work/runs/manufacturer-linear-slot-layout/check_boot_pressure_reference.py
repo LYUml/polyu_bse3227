@@ -1,6 +1,6 @@
 import json,math
 from pathlib import Path
-base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';r=json.loads((p/'All Boot Domain Combinations.json').read_text());dims={6:(6.25,5.25),8:(9.375,5.25),10:(12.5,5.25),12:(14.125,7.875)};rows=[]
+base=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';r=json.loads((p/'All Boot Domain Combinations.json').read_text());dims={6:(6.25,5.25),8:(9.375,5.25),10:(12.5,5.25),12:(14.125,7.875)};rows=[]
 for label,table in r['tables'].items():
  C,D=[v*.0254 for v in dims[table['inlet_inch']]];area=(C-D)*D+math.pi*D*D/4
  for v in table['rows']:

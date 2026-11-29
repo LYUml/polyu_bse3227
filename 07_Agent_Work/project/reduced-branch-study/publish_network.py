@@ -8,7 +8,7 @@ from collections import Counter
 
 ROOT=Path(__file__).resolve().parents[3]
 RUN=ROOT/'07_Agent_Work/runs/reduced-branch-network-reviewed'
-AGENT=Path('C:/Users/username/Desktop/building-services-agent')
+AGENT=(Path.home() / 'Desktop/building-services-agent')
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 case=json.loads((RUN/'analysis.json').read_text());minimum=json.loads((RUN/'minimum-flow/analysis.json').read_text())
 maximum_ledger=json.loads((RUN/'reynolds-source-extension/maximum/pressure-ledger.json').read_text())

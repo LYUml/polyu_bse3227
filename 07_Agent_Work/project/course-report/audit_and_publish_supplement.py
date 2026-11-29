@@ -5,7 +5,7 @@ from decimal import Decimal
 import ezdxf
 from shapely.geometry import shape
 from pypdf import PdfReader,PdfWriter
-B=Path('C:/Users/username/Desktop/polyu_bse3227');P=B/'07_Agent_Work';R=P/'runs/course-sourced-load-candidate';O=P/'runs/course-report-supplementary-load'
+B=(Path.home() / 'Desktop/polyu_bse3227');P=B/'07_Agent_Work';R=P/'runs/course-sourced-load-candidate';O=P/'runs/course-report-supplementary-load'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text());csvrows=lambda p:list(csv.DictReader(p.open(encoding='utf-8-sig')))
 review=read(O/'review.json');assert review['all16_main_pages_pixel_identical']
 main=B/'03_Design_Drawings/Connection_Layout/Supply Air Distribution.dwg';mainplot=main.with_suffix('.pdf');maincalc=B/'05_Calculations/Connection Layout Duct Sizing.csv'

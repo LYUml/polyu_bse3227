@@ -5,7 +5,7 @@ from ifcopenshell.util import system
 from bsa.smooth_round_bend import calculate
 from bsa.duct_chain_analysis import boundary_paths
 from bsa.source_pressure_ledger import calculate as ledger
-A=Path('C:/Users/username/Desktop/building-services-agent');P=Path('C:/Users/username/Desktop/polyu_bse3227');R=P/'07_Agent_Work/runs/logical-equipment-network';O=R/'smooth-rigid-bend-source-reviewed';O.mkdir(exist_ok=False)
+A=(Path.home() / 'Desktop/building-services-agent');P=(Path.home() / 'Desktop/polyu_bse3227');R=P/'07_Agent_Work/runs/logical-equipment-network';O=R/'smooth-rigid-bend-source-reviewed';O.mkdir(exist_ok=False)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 source=R/'Supply Air Logical Network.ifc';m=ifcopenshell.open(str(source));rows=[];terminal_rows=[];summaries={};key=lambda r:tuple(r[k] for k in ['product_guid','inlet_port_guid','outlet_port_guid'])
 for condition in ['maximum','minimum']:

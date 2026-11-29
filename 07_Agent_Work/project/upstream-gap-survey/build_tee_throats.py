@@ -5,7 +5,7 @@ import numpy as np,ifcopenshell,ifcopenshell.api as api
 from ifcopenshell.util import placement,system,element
 from bsa.rectangular_transition import run
 from bsa.rectangular_tee_transitions import relative_placement
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'staged-main-transitions';O=B/'tee-throat-network';O.mkdir(exist_ok=False);screen=json.loads((B/'sharp-tee-throat-screen/review.json').read_text());requests=json.loads((S/'pressure-reviewed/maximum/fitting-data.json').read_text())['data_requests'];original=ifcopenshell.open(str(S/'Supply Network.ifc'));cases=[]
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'staged-main-transitions';O=B/'tee-throat-network';O.mkdir(exist_ok=False);screen=json.loads((B/'sharp-tee-throat-screen/review.json').read_text());requests=json.loads((S/'pressure-reviewed/maximum/fitting-data.json').read_text())['data_requests'];original=ifcopenshell.open(str(S/'Supply Network.ifc'));cases=[]
 for selected in screen['rows']:
  if not selected['best']:continue
  request=next(r for r in requests if r['product_guid']==selected['product_guid'] and r['status']=='table_support_missing');port=original.by_guid(request['outlet_port_guid']);frame=placement.get_local_placement(port.ObjectPlacement);small=[selected['best']['width_m'],selected['best']['height_m']];large=selected['old_branch_m'];taper=max(abs(a-b) for a,b in zip(small,large))/(2*math.tan(math.radians(7.5)));name='candidate'+str(len(cases)+1)

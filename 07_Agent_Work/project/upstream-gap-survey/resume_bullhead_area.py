@@ -6,7 +6,7 @@ from ifcopenshell.util import placement,system
 from bsa.rectangular_transition import run
 from bsa.rectangular_tee_transitions import relative_placement
 from bsa.rectangular_tee_profiles import sections
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'tee-throat-spatial-network';O=B/'bullhead-area-network-reviewed';O.mkdir(exist_ok=False);GUID='2GbZoz5nfRsPMRMT$Zb04z';old=ifcopenshell.open(str(S/'Supply Network.ifc'));cases=[]
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'tee-throat-spatial-network';O=B/'bullhead-area-network-reviewed';O.mkdir(exist_ok=False);GUID='2GbZoz5nfRsPMRMT$Zb04z';old=ifcopenshell.open(str(S/'Supply Network.ifc'));cases=[]
 for p in system.get_ports(old.by_guid(GUID)):
  if p.FlowDirection!='SOURCE':continue
  folder=B/'bullhead-area-network'/p.Name;spec=json.loads(folder.with_suffix('.json').read_text());local=ifcopenshell.open(str(folder/'transition.ifc'));fit=local.by_type('IfcDuctFitting')[0];ps={q.Name:q.GlobalId for q in system.get_ports(fit)};cases.append(dict(tee_guid=GUID,old_outlet_port_guid=p.GlobalId,folder=str(folder),expander_guid=fit.GlobalId,expander_inlet_guid=ps['start'],expander_outlet_guid=ps['end'],additional_reach_m=spec['start_length_m']+spec['transition_length_m']+spec['end_length_m']))

@@ -5,7 +5,7 @@ from ifcopenshell.util import element,placement,system
 import numpy as np
 from bsa.duct_fitting_chain import value
 from bsa.round_bend_quantities import calculate
-R=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/three-dimensional-outlet-candidate');source=R/'Supply and Three Dimensional Outlet Candidate.ifc';m=ifcopenshell.open(str(source));review=json.loads((R/'review.json').read_text());original=ifcopenshell.open(str(source));oldids={p['guid'] for r in review['records'] for p in r['pieces']};pinned={e.id():str(e) for e in m if e.id()<min(m.by_guid(g).id() for g in oldids)};cache={};replaced=[]
+R=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/three-dimensional-outlet-candidate');source=R/'Supply and Three Dimensional Outlet Candidate.ifc';m=ifcopenshell.open(str(source));review=json.loads((R/'review.json').read_text());original=ifcopenshell.open(str(source));oldids={p['guid'] for r in review['records'] for p in r['pieces']};pinned={e.id():str(e) for e in m if e.id()<min(m.by_guid(g).id() for g in oldids)};cache={};replaced=[]
 for g in sorted(oldids):
  obj=m.by_guid(g);rep=obj.Representation;key=json.dumps(value(rep),sort_keys=True,separators=(',',':'))
  if key not in cache:cache[key]=rep

@@ -2,7 +2,7 @@ from pathlib import Path
 import json,copy,os,csv,hashlib
 import ifcopenshell
 from bsa import drawing_ifc_graph,drawing_graph
-P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';O=B/'current-source-system-diagrams';F=O/'main-source';F.mkdir(exist_ok=False)
+P=(Path.home() / 'Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';O=B/'current-source-system-diagrams';F=O/'main-source';F.mkdir(exist_ok=False)
 source=B/'recentered-open-plenum-network/Supply Air Open Plenum Reviewed.ifc';m=ifcopenshell.open(str(source));main=ifcopenshell.open(str(B/'recentered-cross-network/Supply Network.ifc'));selected=sorted(o.GlobalId for o in main.by_type('IfcDistributionElement'));aliases={g:f'N{i+1:03d}' for i,g in enumerate(sorted(o.GlobalId for o in m.by_type('IfcDistributionElement')))};sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();part=json.loads((O/'partition-review.json').read_text(encoding='utf-8'));feeds={g['upstream_main_product_guid']:g['id'].split('-')[1] for g in part['groups']};assert len(feeds)==20
 spec=json.loads((Path(__file__).parent/'source-ifc-system-graph.json').read_text(encoding='utf-8'));spec.update(source='Current same-model native main port topology; schematic only',ifc=os.path.relpath(source,F),ifc_sha256=sha(source),products=selected)
 s=spec['graph'];s['source']=spec['source'];s['notes']=[];s['layout'].update(origin=[25,65],nodesep_mm=7.4);s['sheet'].update(title='SUPPLY AIR MAIN SYSTEM',number='BSE3227-S-01')

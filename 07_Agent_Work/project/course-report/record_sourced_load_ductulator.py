@@ -1,7 +1,7 @@
 """Record observed browser UI outputs; independently bind every query to source."""
 from pathlib import Path
 import json,csv,math
-B=Path('C:/Users/username/Desktop/polyu_bse3227');R=B/'07_Agent_Work/runs/course-sourced-load-candidate'
+B=(Path.home() / 'Desktop/polyu_bse3227');R=B/'07_Agent_Work/runs/course-sourced-load-candidate'
 d=json.loads((R/'schedule-corridor/results.json').read_text());queries={}
 for r in d['sections']:
     i=r['inputs'];key=(i['flow_m3_s']*1000,i['width_m']*1000,i['height_m']*1000,r['limits']['actual_velocity_m_s'],r['limits']['friction_Pa_m']);queries.setdefault(key,[]).append(r['id'])

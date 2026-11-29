@@ -7,7 +7,7 @@ from bsa.drawing_revision import run as revise
 from bsa.vav_schedule import author,rows_from
 from bsa.duct_sheet_native import run as native_sheet
 from bsa.native_cad import DEFAULT_EXE
-B=Path('C:/Users/username/Desktop/polyu_bse3227');P=B/'07_Agent_Work';R=P/'runs/course-sourced-load-candidate'
+B=(Path.home() / 'Desktop/polyu_bse3227');P=B/'07_Agent_Work';R=P/'runs/course-sourced-load-candidate'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
 old=list(csv.DictReader((B/'05_Calculations/Connection Layout Duct Sizing.csv').open()));oldby={r['Section']:r for r in old}
 project=read(R/'ducts.json')

@@ -13,7 +13,7 @@ from bsa import unequal_rectangular_tee as tee,rectangular_transition as taper
 from bsa.duct_transition_quantities import calculate,family_check
 from bsa.duct_fitting_data import lookup
 
-ROOT=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work')
+ROOT=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work')
 PARENT=ROOT/'runs/vav-recenter-friction-compensated'
 OUT=ROOT/'runs/recentered-local-fittings'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

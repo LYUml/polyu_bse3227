@@ -5,7 +5,7 @@ import numpy as np,ezdxf
 from scipy.optimize import brentq
 from fluids.friction import friction_factor
 from bsa.duct_sheet_native import run as native
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');X=B/'j-outlet-candidate';O=B/'j-outlet-routed-plan-reviewed';O.mkdir(exist_ok=False)
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');X=B/'j-outlet-candidate';O=B/'j-outlet-routed-plan-reviewed';O.mkdir(exist_ok=False)
 source=X/'review.json';x=json.loads(source.read_text());rev=json.loads((B/'vav-recenter-friction-compensated/revision.json').read_text());allocation=Path(rev['workflow'])/'air-allocation/allocation.json';a=json.loads(allocation.read_text());terms={r['id']:r for r in a['terminals']};air=json.loads((B/'sourced-inlet-network/pressure-units-reviewed/maximum/analysis.json').read_text())['air'];print('air',air)
 D=9.875*.0254;R=1.5*D;lead=.15;routes=[]
 for g in x['records']:

@@ -3,7 +3,7 @@ from pathlib import Path
 from shapely import union_all
 from shapely.geometry import shape,LineString,mapping
 from bsa.air_allocation import prepare
-base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/manufacturer-linear-slot-layout');a=json.loads((base/'allocation.json').read_text());c=json.loads((base/'first-candidate.json').read_text());boundary=union_all([shape(t['geometry']) for t in a['allocation']['terminals']]);points=[dict(id=t['id'],center_m=t['center_m'][:]) for t in a['terminals']];moves=[];half=c['slot_length_m']/2
+base=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/manufacturer-linear-slot-layout');a=json.loads((base/'allocation.json').read_text());c=json.loads((base/'first-candidate.json').read_text());boundary=union_all([shape(t['geometry']) for t in a['allocation']['terminals']]);points=[dict(id=t['id'],center_m=t['center_m'][:]) for t in a['terminals']];moves=[];half=c['slot_length_m']/2
 for t in points:
  x,y=t['center_m']
  if boundary.covers(LineString([(x,y-half),(x,y+half)])):continue

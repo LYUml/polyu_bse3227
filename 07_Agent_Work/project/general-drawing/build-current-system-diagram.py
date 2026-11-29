@@ -6,7 +6,7 @@ from ezdxf.math import Bezier4P,Vec2
 from bsa.source_network_analysis import prescribed_flows
 from bsa.three_phase_drawing import DOT_SHA256
 from bsa.cad_text_layout import text_box
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');S=B/'runs/recentered-constant-height-network';O=B/'runs/current-system-topology-input';O.mkdir(exist_ok=False);dot=Path('C:/Users/username/Desktop/building-services-agent/tools/freecad-1.1.4/FreeCAD_1.1.4-Windows-x86_64-py311/bin/dot.exe');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();assert sha(dot)==DOT_SHA256
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work');S=B/'runs/recentered-constant-height-network';O=B/'runs/current-system-topology-input';O.mkdir(exist_ok=False);dot=(Path.home() / 'Desktop/building-services-agent/tools/freecad-1.1.4/FreeCAD_1.1.4-Windows-x86_64-py311/bin/dot.exe');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();assert sha(dot)==DOT_SHA256
 pins={str(p):sha(p) for p in [S/'Supply Network.ifc',S/'pressure/maximum/pressure-ledger.json',S/'pressure/maximum/analysis.json']};model=ifcopenshell.open(str(S/'Supply Network.ifc'));ledger=json.loads((S/'pressure/maximum/pressure-ledger.json').read_text());analysis=json.loads((S/'pressure/maximum/analysis.json').read_text());objects=sorted(model.by_type('IfcDistributionElement'),key=lambda o:o.GlobalId);names={o.GlobalId:f'N{i+1:03d}' for i,o in enumerate(objects)};owned={o.GlobalId:[p.GlobalId for p in system.get_ports(o)] for o in objects};directions={p.GlobalId:p.FlowDirection for o in objects for p in system.get_ports(o)};links=[];edges=[]
 for rel in model.by_type('IfcRelConnectsPorts'):
  a,b=rel.RelatingPort,rel.RelatedPort

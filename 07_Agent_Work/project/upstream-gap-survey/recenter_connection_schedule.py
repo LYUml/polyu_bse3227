@@ -8,7 +8,7 @@ import ezdxf
 from bsa import vav_recenter as parent,vav_schedule as table,air_terminal_drawing as connections
 from bsa.duct_sheet_native import run as native_run,compare
 
-ROOT=Path('C:/Users/username/Desktop/polyu_bse3227')
+ROOT=(Path.home() / 'Desktop/polyu_bse3227')
 WORK=ROOT/'07_Agent_Work'
 SOURCE=WORK/'runs/vav-recenter-friction-compensated'
 OUT=WORK/'runs/recentered-vav-connection-schedule'

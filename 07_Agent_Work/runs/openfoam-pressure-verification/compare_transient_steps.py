@@ -2,7 +2,7 @@ from pathlib import Path
 import re,json,math,hashlib
 from decimal import Decimal
 import numpy as np
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification')
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification')
 a=B/'plenum-family-1-transient-kepsilon-pilot';b=B/'plenum-family-1-transient-kepsilon-halfstep'
 def values(p):
  t=p.read_text();m=re.search(r'internalField\s+nonuniform\s+List<(\w+)>\s+(\d+)\s*\(',t);assert m

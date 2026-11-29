@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,shutil,hashlib,os,subprocess,time
-P=Path('C:/Users/username/Desktop/polyu_bse3227');assert Path(os.environ['BSA_PROJECT_ROOT']).resolve()==P.resolve()
+P=(Path.home() / 'Desktop/polyu_bse3227');assert Path(os.environ['BSA_PROJECT_ROOT']).resolve()==P.resolve()
 B=P/'07_Agent_Work/runs/openfoam-pressure-verification';source=B/'plenum-family-1-transient-kepsilon-pilot';out=B/'plenum-family-1-transient-kepsilon-halfstep'
 prepared=out.exists()
 if prepared:assert not (out/"foamRun.log").exists()

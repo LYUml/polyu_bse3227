@@ -12,7 +12,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from pypdf import PdfReader,PdfWriter
 from hvac_illustrations import critical_detail
 
-B=Path('C:/Users/username/Desktop/polyu_bse3227');P=B/'07_Agent_Work'
+B=(Path.home() / 'Desktop/polyu_bse3227');P=B/'07_Agent_Work'
 R=P/'runs/course-sourced-load-candidate';O=P/'runs/course-report-supplementary-load';O.mkdir(exist_ok=False)
 base=B/'04_Final_Report/Connection_Layout/BSE3227 HVAC Mini-Design.pdf'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

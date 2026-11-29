@@ -8,7 +8,7 @@ import trimesh,ezdxf
 from bsa.circular_geometry import configure
 from bsa.ifc_native import run as native
 
-RUN=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/equal-cross-compound-core-candidate')
+RUN=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/equal-cross-compound-core-candidate')
 IFC=RUN/'Supply Network.ifc';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 caps=json.loads((RUN/'native-cap-review.json').read_text());assert caps['ifc_sha256']==sha(IFC)
 raw=json.loads((RUN/'intersection-review.json').read_text());assert raw['intersection_count']==0 and raw['ifc_sha256']==sha(IFC)

@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import ifcopenshell,numpy as np
 from outlet_native_batches import body,bounds,matrix,key
-R=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/three-dimensional-outlet-candidate');m=ifcopenshell.open(str(R/'Supply and Three Dimensional Outlet Candidate.ifc'));r=json.loads((R/'review.json').read_text());cache=R/'bounded-native-review/mesh-cache'
+R=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/three-dimensional-outlet-candidate');m=ifcopenshell.open(str(R/'Supply and Three Dimensional Outlet Candidate.ifc'));r=json.loads((R/'review.json').read_text());cache=R/'bounded-native-review/mesh-cache'
 for route in r['records']:
  for p in route['pieces']:
   o=m.by_guid(p['guid']);f=cache/(key(o)+'.npz')

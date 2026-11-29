@@ -4,7 +4,7 @@ from bsa.native_cad import execute,lisp_string,DEFAULT_EXE
 from bsa.cad_intake import export_dwg
 from bsa.duct_sheet_native import compare
 from bsa.cad_sheet import plot
-B=Path('C:/Users/username/Desktop/polyu_bse3227');R=B/'07_Agent_Work/runs/course-final-native-check';R.mkdir(exist_ok=False)
+B=(Path.home() / 'Desktop/polyu_bse3227');R=B/'07_Agent_Work/runs/course-final-native-check';R.mkdir(exist_ok=False)
 source=B/'03_Design_Drawings/Connection_Layout/Supply Air Distribution.dwg'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 before=sha(source);assert before=='c76a643d224889bae56ff96c91d5df160e4b75e154faf9d0829ec75749283115'

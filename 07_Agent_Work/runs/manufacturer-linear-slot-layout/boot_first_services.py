@@ -2,7 +2,7 @@ import json,hashlib,copy
 from pathlib import Path
 from shapely.geometry import shape,box,mapping,Point
 from shapely import union_all
-base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');runs=base/'runs/manufacturer-linear-slot-layout';source=base/'project/bse3227-column-row-candidate/office-boundary.geojson';assert hashlib.sha256(source.read_bytes()).hexdigest()=='c64f5b2df5be607b7aebc978a51d3a168b45ca9e057135f0df6540e651a4a617';boundary=shape(json.loads(source.read_text()))
+base=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work');runs=base/'runs/manufacturer-linear-slot-layout';source=base/'project/bse3227-column-row-candidate/office-boundary.geojson';assert hashlib.sha256(source.read_bytes()).hexdigest()=='c64f5b2df5be607b7aebc978a51d3a168b45ca9e057135f0df6540e651a4a617';boundary=shape(json.loads(source.read_text()))
 for oldname in ['boot-first-row-four']:
  old=runs/oldname;out=runs/(oldname+'-strip-services');out.mkdir(exist_ok=True);a=json.loads((old/'allocation.json').read_text());fresh=copy.deepcopy(a);cells={}
  for zone,lo,hi in [('main',16.105584,36.595584),('bay',36.595584,45.725584)]:

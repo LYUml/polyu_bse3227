@@ -4,7 +4,7 @@ import numpy as np
 import ifcopenshell,ifcopenshell.geom,ifcopenshell.util.unit
 from bsa.source_network_drawing import project
 from bsa.circular_geometry import configure
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');R=B/'runs/recentered-constant-height-network';S=R/'Supply Network.ifc';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work');R=B/'runs/recentered-constant-height-network';S=R/'Supply Network.ifc';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 receipt=json.loads((R/'native-cap-review.json').read_text());assert sha(S)==receipt['ifc_sha256'];clash=json.loads((R/'raw-clash/clash.json').read_text());assert clash['valid_geometry_count']==110 and clash['intersection_pair_count']==0
 model=ifcopenshell.open(str(S));assert ifcopenshell.util.unit.calculate_unit_scale(model)==1
 settings=ifcopenshell.geom.settings();settings.set(settings.USE_WORLD_COORDS,True);configure(settings)

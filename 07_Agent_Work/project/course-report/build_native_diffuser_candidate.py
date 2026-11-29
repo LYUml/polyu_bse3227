@@ -8,7 +8,7 @@ from bsa.cad_intake import export_dwg
 from bsa.cad_sheet import plot
 from bsa.drawing_revision import snapshot
 
-B=Path('C:/Users/username/Desktop/polyu_bse3227')
+B=(Path.home() / 'Desktop/polyu_bse3227')
 R=B/'07_Agent_Work/runs/course-diffuser-native-final';R.mkdir(exist_ok=False)
 source=B/'03_Design_Drawings/Connection_Layout/Supply Air Distribution.dwg'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

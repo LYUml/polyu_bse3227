@@ -1,7 +1,7 @@
 from pathlib import Path
 import csv,json,re,math,hashlib
 from pypdf import PdfReader
-B=Path('C:/Users/username/Desktop/polyu_bse3227')
+B=(Path.home() / 'Desktop/polyu_bse3227')
 O=B/'07_Agent_Work/consistency-audit-20261117/reviewer'
 I=B/'07_Agent_Work/runs/course-refined-report-inputs'
 load=lambda p:json.loads(p.read_text(encoding='utf8'))

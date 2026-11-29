@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,shutil,hashlib,os,subprocess,time
-P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs/openfoam-pressure-verification';s=B/'plenum-family-1-potential-outlet-reference';o=B/'plenum-family-1-initialized-residence';o.mkdir(exist_ok=False)
+P=(Path.home() / 'Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs/openfoam-pressure-verification';s=B/'plenum-family-1-potential-outlet-reference';o=B/'plenum-family-1-initialized-residence';o.mkdir(exist_ok=False)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 pins={str(p.relative_to(s)):sha(p) for f in ('constant','system','0.005') for p in (s/f).rglob('*') if p.is_file()}
 for f in ('constant','system','0.005'):shutil.copytree(s/f,o/f)

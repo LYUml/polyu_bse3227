@@ -7,7 +7,7 @@ from ifcopenshell.util import placement,system
 from bsa.interface_contacts import cap,matching
 from bsa.circular_geometry import configure
 
-RUN=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/recentered-supported-transition-network')
+RUN=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/recentered-supported-transition-network')
 record=json.loads((RUN/'integration.json').read_text());IFC=RUN/'Supply Network.ifc'
 record['ifc_sha256']=hashlib.sha256(IFC.read_bytes()).hexdigest()
 model=ifcopenshell.open(str(IFC));settings=geom.settings();settings.set(settings.USE_WORLD_COORDS,True);configure(settings)

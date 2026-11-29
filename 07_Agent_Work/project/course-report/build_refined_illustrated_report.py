@@ -6,7 +6,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from pypdf import PdfReader,PdfWriter
-B=Path('C:/Users/username/Desktop/polyu_bse3227');import os
+B=(Path.home() / 'Desktop/polyu_bse3227');import os
 PUBLIC=os.environ.get('BSE3227_REPORT_PUBLIC')=='1'
 R=B/('07_Agent_Work/runs/course-report-refined-public-polished' if PUBLIC else '07_Agent_Work/runs/course-report-refined-private-polished');R.mkdir(exist_ok=False)
 paths={'online':B/'05_Calculations/Connection_Layout/Online Ductulator Check.csv','ratios':B/'05_Calculations/Connection_Layout/Diffuser Course Ratio Check.csv','ducts':B/'05_Calculations/Connection Layout Duct Sizing.csv','vav':B/'05_Calculations/Connection_Layout/VAV Connection Schedule.csv','plan':B/'03_Design_Drawings/Connection_Layout/Supply Air Distribution.pdf','allocation':B/'07_Agent_Work/runs/vav-recenter-design-reviewed/delivery/allocation/allocation.json'}

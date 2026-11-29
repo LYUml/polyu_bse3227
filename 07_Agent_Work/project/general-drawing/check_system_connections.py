@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,csv,hashlib
 import ifcopenshell,ifcopenshell.util.system as S,ezdxf
-P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';W=B/'current-source-system-diagrams';D=P/'03_Design_Drawings/Connection_Layout/Current Open Plenum Study/System Diagrams'
+P=(Path.home() / 'Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';W=B/'current-source-system-diagrams';D=P/'03_Design_Drawings/Connection_Layout/Current Open Plenum Study/System Diagrams'
 load=lambda p:json.loads(p.read_text(encoding='utf-8'))
 m=ifcopenshell.open(B/'recentered-open-plenum-network/Supply Air Open Plenum Reviewed.ifc')
 native=set()

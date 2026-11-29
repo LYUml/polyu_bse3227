@@ -5,7 +5,7 @@ import ifcopenshell
 from ifcopenshell.util import system
 from bsa.source_network_analysis import prescribed_flows
 
-BASE=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs')
+BASE=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs')
 RUN=BASE/'sourced-inlet-network';path=RUN/'Supply Network.ifc';model=ifcopenshell.open(str(path))
 source=BASE/'inlet-integrated-network/flow-review.json';old=json.loads(source.read_text())
 owned={o.GlobalId:[p.GlobalId for p in system.get_ports(o)] for o in model.by_type('IfcDistributionElement')}

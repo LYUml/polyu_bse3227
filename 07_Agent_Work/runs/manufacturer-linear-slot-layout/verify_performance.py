@@ -1,7 +1,7 @@
 import json,hashlib
 from pathlib import Path
 import fitz
-base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work')
+base=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work')
 out=base/'runs/manufacturer-linear-slot-layout'
 pdf=base/'project/adpi-manufacturer-study/linear-slot-source/1900 Supply Performance.pdf'
 c=json.loads((out/'first-candidate.json').read_text())

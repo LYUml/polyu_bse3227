@@ -6,7 +6,7 @@ from ifcopenshell.util.system import get_port_element
 from fluids.numerics import interp
 from bsa.manufacturer_adpi import catalogue
 from bsa.terminal_pressure_curve import calculate
-P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';O=B/'current-native-terminal-pressure'
+P=(Path.home() / 'Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';O=B/'current-native-terminal-pressure'
 load=lambda p:json.loads(p.read_text(encoding='utf-8'));sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 model=B/'recentered-open-plenum-network/Supply Air Open Plenum Reviewed.ifc';assert sha(model)=='a26626e4359ca82ca90de33423d46819b66bd78e54f22a0f52e221ff18ce2937'
 m=ifcopenshell.open(model)

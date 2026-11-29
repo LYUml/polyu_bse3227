@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np,ifcopenshell
 from ifcopenshell.util import system
 from bsa.cli import digest
-R=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');base=R/'runs/general-drawing-current-open-plenum-plan';source=R/'runs/recentered-open-plenum-network/Supply Air Open Plenum Reviewed.ifc';m=ifcopenshell.open(str(source));binding=json.loads((base/'section-result.json').read_text())['source'];assert digest(source)==binding['ifc_sha256'];d=json.loads((base/'layout/resolved-document.json').read_text());assert not d['blocks'];grouped=collections.defaultdict(list);retained=[]
+R=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work');base=R/'runs/general-drawing-current-open-plenum-plan';source=R/'runs/recentered-open-plenum-network/Supply Air Open Plenum Reviewed.ifc';m=ifcopenshell.open(str(source));binding=json.loads((base/'section-result.json').read_text())['source'];assert digest(source)==binding['ifc_sha256'];d=json.loads((base/'layout/resolved-document.json').read_text());assert not d['blocks'];grouped=collections.defaultdict(list);retained=[]
 for e in d['entities']:
  match=re.search(r'[0-3][A-Za-z0-9_$]{21}',e['id'])
  if e['kind']=='polyline' and match:grouped[match.group()].append(e)

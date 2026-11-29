@@ -7,8 +7,8 @@ from pathlib import Path
 import shutil
 import ezdxf
 
-ROOT=Path('C:/Users/username/Desktop/polyu_bse3227')
-AGENT=Path('C:/Users/username/Desktop/building-services-agent')
+ROOT=(Path.home() / 'Desktop/polyu_bse3227')
+AGENT=(Path.home() / 'Desktop/building-services-agent')
 RUN=ROOT/'07_Agent_Work/runs/recentered-vav-connection-schedule'
 r=json.loads((RUN/'review.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert all(sha(Path(p))==h for p,h in r['inputs'].items())

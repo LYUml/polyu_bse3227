@@ -6,7 +6,7 @@ from ifcopenshell.util import placement,system,element
 from bsa.rectangular_tee_transitions import relative_placement
 from bsa.duct_elbow_quantities import calculate
 from bsa.duct_fitting_chain import shape_hash
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'recentered-cross-network';O=B/'recentered-inlet-radius-network';O.mkdir(exist_ok=False)
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'recentered-cross-network';O=B/'recentered-inlet-radius-network';O.mkdir(exist_ok=False)
 m=ifcopenshell.open(str(S/'Supply Network.ifc'));old=ifcopenshell.open(str(S/'Supply Network.ifc'));g='1GS8rKBADM7RZvHhbL6Ep3';obj=m.by_guid(g);ps=system.get_ports(obj);frames={p.GlobalId:placement.get_local_placement(p.ObjectPlacement) for p in ps};world=placement.get_local_placement(obj.ObjectPlacement);delta=.3375
 shift=sum((f[:3,2] for f in frames.values()),np.zeros(3))*delta;world[:3,3]+=shift
 bodyrep=next(r for r in obj.Representation.Representations if r.RepresentationIdentifier=='Body');body=element.copy_deep(m,bodyrep.Items[0]);bodyrep.Items=[body];body.SweptArea.Position.Location.Coordinates=(1.6875,0.)

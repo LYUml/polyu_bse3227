@@ -3,7 +3,7 @@ from pathlib import Path
 from shapely.geometry import LineString,shape,mapping
 from shapely import union_all
 from bsa.air_allocation import prepare
-base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/manufacturer-linear-slot-layout');old=base/'clearance-corrected';out=base/'aligned-main';out.mkdir(exist_ok=True);a=json.loads((old/'allocation.json').read_text());b=union_all([shape(t['geometry']) for t in a['allocation']['terminals']]);points=[dict(id=t['id'],center_m=t['center_m'][:]) for t in a['terminals']];moves=[]
+base=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/manufacturer-linear-slot-layout');old=base/'clearance-corrected';out=base/'aligned-main';out.mkdir(exist_ok=True);a=json.loads((old/'allocation.json').read_text());b=union_all([shape(t['geometry']) for t in a['allocation']['terminals']]);points=[dict(id=t['id'],center_m=t['center_m'][:]) for t in a['terminals']];moves=[]
 for t in points:
  if not t['id'].startswith('main-'):continue
  original=t['center_m'][:];col=int(t['id'].split('-')[1]);x=64.525932+(col-.5)*11.16;y=t['center_m'][1]

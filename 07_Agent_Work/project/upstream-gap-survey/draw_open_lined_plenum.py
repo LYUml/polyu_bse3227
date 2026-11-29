@@ -4,7 +4,7 @@ import numpy as np,ifcopenshell,ifcopenshell.geom,trimesh,ezdxf,manifold3d as mm
 from bsa.solid_clash import from_mesh
 from bsa.ifc_native import run
 from outlet_native_batches import bounds,body,matrix
-P=Path('C:/Users/username/Desktop/polyu_bse3227');R=P/'07_Agent_Work/runs/logical-equipment-network/open-lined-plenum-reviewed';O=R/'details-plot-reviewed';O.mkdir(exist_ok=False);p=R/'Supply Air Open Plenum Candidate.ifc';m=ifcopenshell.open(str(p));r=json.loads((R/'review.json').read_text());records=r['records'];old=ifcopenshell.open(str(P/'07_Agent_Work/runs/logical-equipment-network/manufacturer-equipment-baseline/Supply Air Equipment Baseline.ifc'));changed={x['plenum_guid'] for x in records};others=[o for o in old.by_type('IfcDistributionElement') if o.GlobalId not in changed];assert len(others)==584;ob={o.GlobalId:bounds(body(o),matrix(o)) for o in others};new_collars=[]
+P=(Path.home() / 'Desktop/polyu_bse3227');R=P/'07_Agent_Work/runs/logical-equipment-network/open-lined-plenum-reviewed';O=R/'details-plot-reviewed';O.mkdir(exist_ok=False);p=R/'Supply Air Open Plenum Candidate.ifc';m=ifcopenshell.open(str(p));r=json.loads((R/'review.json').read_text());records=r['records'];old=ifcopenshell.open(str(P/'07_Agent_Work/runs/logical-equipment-network/manufacturer-equipment-baseline/Supply Air Equipment Baseline.ifc'));changed={x['plenum_guid'] for x in records};others=[o for o in old.by_type('IfcDistributionElement') if o.GlobalId not in changed];assert len(others)==584;ob={o.GlobalId:bounds(body(o),matrix(o)) for o in others};new_collars=[]
 for rec in records:
  F=np.array(rec['frame']);W,H,L,d,proj=[rec[k] for k in ['W','H','L','collar_OD','projection']]
  # Old occupied box encloses all new material except four outward collar stubs.

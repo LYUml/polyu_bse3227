@@ -5,7 +5,7 @@ import ifcopenshell
 from bsa.round_reducer_quantities import calculate
 from bsa.duct_fitting_data import lookup
 import bsa.round_reducer_quantities as reader
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');P=B/'j-outlet-reducer-candidate-verified';O=B/'round-reducer-loss-review';O.mkdir(exist_ok=False)
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');P=B/'j-outlet-reducer-candidate-verified';O=B/'round-reducer-loss-review';O.mkdir(exist_ok=False)
 m=ifcopenshell.open(str(P/'Candidate Round Reducers.ifc'));reducers=json.loads((P/'review.json').read_text());routes=json.loads((B/'j-outlet-8in-routed-plan-labelled/review.json').read_text());bind={r['outlet']:r for r in routes['routes']}
 # Private4-1 slice: visual source19/table first ratio1/2rows,10/15/20degreecolumns.
 table=dict(axes=[dict(quantity='inlet_to_outlet_area_ratio',values=[1.,2.]),dict(quantity='included_angle_deg',values=[10.,15.,20.])],coefficients=[[0.,0.,0.],[.20,.20,.20]])

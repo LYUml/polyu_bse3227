@@ -6,7 +6,7 @@ import ifcopenshell,ifcopenshell.geom as geom
 from ifcopenshell.util import placement,system
 from bsa.solid_clash import from_mesh
 
-RUN=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/rect-round-cadquery/local-candidates')
+RUN=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/rect-round-cadquery/local-candidates')
 report=json.loads((RUN/'author-review.json').read_text());path=RUN/'VAV Inlet Transitions.ifc'
 assert hashlib.sha256(path.read_bytes()).hexdigest()==report['ifc_sha256']
 model=ifcopenshell.open(str(path));settings=geom.settings();settings.set(settings.USE_WORLD_COORDS,True)

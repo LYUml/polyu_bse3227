@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,csv,hashlib,shutil
 import ifcopenshell,ezdxf
-P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';W=B/'current-source-system-diagrams'
+P=(Path.home() / 'Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs';W=B/'current-source-system-diagrams'
 load=lambda p:json.loads(p.read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 part=load(W/'partition-review.json');source=B/'recentered-open-plenum-network/Supply Air Open Plenum Reviewed.ifc'

@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,os,subprocess,hashlib,re,itertools,math
 from decimal import Decimal
-P=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');c=P/'plenum-family-1-transient-kepsilon-pilot'
+P=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');c=P/'plenum-family-1-transient-kepsilon-pilot'
 policy=json.loads((c/'pilot-inputs.json').read_text());names=['U','p','k','epsilon','nut','phi'];sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();before={n:sha(c/'0.005'/n) for n in names}
 text='FoamFile {format ascii;class dictionary;object functions;}\n'
 for name in policy['flow_m3_s']:

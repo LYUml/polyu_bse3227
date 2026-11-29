@@ -9,7 +9,7 @@ from bsa.circular_geometry import configure
 from bsa.solid_clash import from_mesh
 from bsa.clash import run as clash
 
-BASE=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs')
+BASE=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs')
 RUN=BASE/'rect-round-sourced-design/analytic-inlet-assemblies'
 report=json.loads((RUN/'author-review.json').read_text())
 native=json.loads((RUN/'independent-review.json').read_text())

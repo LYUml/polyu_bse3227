@@ -12,8 +12,8 @@ from bsa.manufacturer_adpi import catalogue
 from bsa.source_pressure_ledger import calculate as ledger
 from bsa.terminal_pressure_curve import calculate
 
-P = Path('C:/Users/username/Desktop/polyu_bse3227')
-A = Path('C:/Users/username/Desktop/building-services-agent')
+P = (Path.home() / 'Desktop/polyu_bse3227')
+A = (Path.home() / 'Desktop/building-services-agent')
 B = P / '07_Agent_Work/runs'
 R = B / 'recentered-logical-supply-network/vav-candidate-station-pressure'
 O = B / 'recentered-open-plenum-network/terminal-boundary-pressure'

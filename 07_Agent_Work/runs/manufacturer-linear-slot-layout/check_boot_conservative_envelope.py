@@ -1,7 +1,7 @@
 import json,hashlib
 from pathlib import Path
 from shapely.geometry import shape,box
-base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';a=json.loads((p/'allocation.json').read_text());r=json.loads((p/'All Boot Domain Combinations.json').read_text());b=shape(json.loads((base/'project/bse3227-column-row-candidate/office-boundary.geojson').read_text()));W={(.5,2):2.6875,(.5,4):5.1875,(.75,2):3.1875,(.75,4):6.1875,(1.,2):3.6875,(1.,4):7.1875};rows=[];envelopes=[]
+base=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work');p=base/'runs/manufacturer-linear-slot-layout/boot-first-row-four-strip-services';a=json.loads((p/'allocation.json').read_text());r=json.loads((p/'All Boot Domain Combinations.json').read_text());b=shape(json.loads((base/'project/bse3227-column-row-candidate/office-boundary.geojson').read_text()));W={(.5,2):2.6875,(.5,4):5.1875,(.75,2):3.1875,(.75,4):6.1875,(1.,2):3.6875,(1.,4):7.1875};rows=[];envelopes=[]
 for t,options in zip(a['terminals'],r['results']):
  widths=[]
  for key in options['source_domain_eligible']:

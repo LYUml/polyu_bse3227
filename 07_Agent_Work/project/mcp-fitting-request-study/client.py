@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import timedelta
 from mcp import ClientSession,StdioServerParameters
 from mcp.client.stdio import stdio_client
-root=Path(r'C:\Users\username\Desktop\polyu_bse3227');here=Path(__file__).resolve().parent
+root=(Path.home() / 'Desktop/polyu_bse3227');here=Path(__file__).resolve().parent
 async def main():
  params=StdioServerParameters(command=sys.executable,args=['-m','bsa.mcp_server'],cwd=str(Path.cwd()),env={**os.environ,'BSA_PROJECT_ROOT':str(root)})
  async with stdio_client(params) as streams:

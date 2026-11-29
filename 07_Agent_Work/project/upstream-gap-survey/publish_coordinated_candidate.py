@@ -2,7 +2,7 @@ from pathlib import Path
 import json,hashlib,shutil,csv,ifcopenshell,numpy as np
 from ifcopenshell.util.placement import get_local_placement
 from bsa.duct_fitting_chain import value
-P=Path('C:/Users/username/Desktop/polyu_bse3227');A=Path('C:/Users/username/Desktop/building-services-agent');base=P/'03_Design_Drawings/Connection_Layout';private=P/'07_Agent_Work/runs/logical-equipment-network';plan=private/'coordinated-current-plan';out=base/'Coordinated_Supply_Air_Candidate';out.mkdir(exist_ok=False);(out/'Calculations').mkdir()
+P=(Path.home() / 'Desktop/polyu_bse3227');A=(Path.home() / 'Desktop/building-services-agent');base=P/'03_Design_Drawings/Connection_Layout';private=P/'07_Agent_Work/runs/logical-equipment-network';plan=private/'coordinated-current-plan';out=base/'Coordinated_Supply_Air_Candidate';out.mkdir(exist_ok=False);(out/'Calculations').mkdir()
 current=base/'Stepped_Joint_Candidate/Supply Air Stepped Joint Candidate.ifc';earlier=base/'Open_Lined_Plenum_Candidate/Supply Air Open Plenum Candidate.ifc';m=ifcopenshell.open(str(current));old=ifcopenshell.open(str(earlier));logical=ifcopenshell.open(str(private/'Supply Air Logical Network.ifc'));jguids={r['plenum_guid'] for r in json.loads((private/'integration.json').read_text())['records']}
 for obj in old.by_type('IfcElement'):
  q=m.by_guid(obj.GlobalId);assert value(q.Representation)==value(obj.Representation) and np.array_equal(get_local_placement(q.ObjectPlacement),get_local_placement(obj.ObjectPlacement))

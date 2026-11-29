@@ -4,7 +4,7 @@ from shapely import union_all
 from shapely.geometry import shape,Point,LineString
 from fluids.numerics import interp
 from bsa.manufacturer_adpi import screen
-base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work')
+base=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work')
 out=base/'runs/manufacturer-linear-slot-layout/bay-2-by-4'
 a=json.loads((out/'allocation.json').read_text());c=json.loads((out/'first-candidate.json').read_text())
 curves=json.loads((base/'runs/manufacturer-type4-native-curves/curves.json').read_text())

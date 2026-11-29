@@ -5,7 +5,7 @@ import numpy as np,ifcopenshell,ifcopenshell.api as api
 from ifcopenshell.util import placement,system,element
 from bsa.rectangular_transition import run
 from bsa.rectangular_tee_transitions import relative_placement
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'staged-main-transitions';O=B/'tee-throat-spatial-network';O.mkdir(exist_ok=False)
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'staged-main-transitions';O=B/'tee-throat-spatial-network';O.mkdir(exist_ok=False)
 old=B/'tee-throat-network';spec=json.loads((old/'candidate7.json').read_text());local=ifcopenshell.open(str(old/'candidate7/transition.ifc'));fit=local.by_type('IfcDuctFitting')[0];ports={p.Name:p.GlobalId for p in system.get_ports(fit)}
 req=next(r for r in json.loads((S/'pressure-reviewed/maximum/fitting-data.json').read_text())['data_requests'] if r['product_guid']=='3MshfZ5Q5K_eON58DjXDyB' and r['status']=='table_support_missing')
 cases=[dict(tee_guid=req['product_guid'],branch_port_guid=req['outlet_port_guid'],folder=str(old/'candidate7'),expander_guid=fit.GlobalId,expander_inlet_guid=ports['start'],expander_outlet_guid=ports['end'],small_m=spec['start_section_m'],large_m=spec['end_section_m'],total_reach_m=spec['start_length_m']+spec['transition_length_m']+spec['end_length_m'],maximum_branch_velocity_m_s=req['outlet']['flow_m3_s']/(spec['start_section_m'][0]*spec['start_section_m'][1]))]

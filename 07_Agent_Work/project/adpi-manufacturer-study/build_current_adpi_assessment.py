@@ -8,7 +8,7 @@ from reportlab.lib import colors
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.graphics.shapes import Drawing,Line,String
-B=Path('C:/Users/username/Desktop/polyu_bse3227');P=B/'07_Agent_Work';R=P/'runs/adpi-current-assessment-labelled';R.mkdir(exist_ok=False)
+B=(Path.home() / 'Desktop/polyu_bse3227');P=B/'07_Agent_Work';R=P/'runs/adpi-current-assessment-labelled';R.mkdir(exist_ok=False)
 read=lambda p:json.loads(p.read_text());current=read(P/'runs/adpi-current-all-panels/review.json');slot=read(P/'runs/adpi-existing-slot-margin-review/review.json')
 curves=read(P/'runs/manufacturer-adpi-native-curves/curves.json')
 for name,font in [('Body','times.ttf'),('Bold','timesbd.ttf'),('Italic','timesi.ttf')]:pdfmetrics.registerFont(TTFont(name,'C:/Windows/Fonts/'+font))

@@ -6,7 +6,7 @@ from ifcopenshell.util import placement,system
 from bsa.rectangular_transition import run
 from bsa.rectangular_tee_transitions import relative_placement
 from bsa.rectangular_tee_profiles import sections
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'recentered-constant-height-network';O=B/'recentered-compact-branch-network';O.mkdir(exist_ok=False);m=ifcopenshell.open(str(S/'Supply Network.ifc'));requests=json.loads((S/'pressure/maximum/fitting-data.json').read_text())['data_requests'];cases=[]
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'recentered-constant-height-network';O=B/'recentered-compact-branch-network';O.mkdir(exist_ok=False);m=ifcopenshell.open(str(S/'Supply Network.ifc'));requests=json.loads((S/'pressure/maximum/fitting-data.json').read_text())['data_requests'];cases=[]
 for request in requests:
  if request['status']!='table_support_missing' or request['product_guid'] not in {'0AKG640HHRCvsX97I0rPis','3DcSerARnJc8mAlL$xnPwO'}:continue
  obj=m.by_guid(request['product_guid']);p=m.by_guid(request['outlet_port_guid']);wall=obj.Representation.Representations[0].Items[0];main,branch=wall.SecondOperand.FirstOperand,wall.SecondOperand.SecondOperand;W,H=main.SweptArea.XDim,main.SweptArea.YDim;w,h=branch.SweptArea.XDim,branch.SweptArea.YDim;oldB=branch.Depth;neww=.44;stage_sections=[([neww,H],[w,H]),([w,H],[w,h])];lengths=[.1+max(abs(a-b) for a,b in zip(start,end))/(2*math.tan(math.radians(22.5))) for start,end in stage_sections];newB=oldB-sum(lengths);stub=newB-(W+.0016)/2;assert stub>=.05

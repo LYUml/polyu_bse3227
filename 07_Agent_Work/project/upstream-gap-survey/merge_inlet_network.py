@@ -8,7 +8,7 @@ from ifcopenshell.util import placement,system,element
 from bsa import source_tee_network as inventory,source_compound_network as graph
 from bsa.rectangular_tee_transitions import relative_placement
 
-BASE=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs')
+BASE=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs')
 PARENT=BASE/'recentered-network-integrated/Supply Network.ifc'
 LOCAL=BASE/'rect-round-cadquery/analytic-inlet-assemblies'
 OUT=BASE/'inlet-integrated-network';assert not OUT.exists()

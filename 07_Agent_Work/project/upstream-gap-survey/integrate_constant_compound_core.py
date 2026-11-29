@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np,ifcopenshell,ifcopenshell.api as api
 from ifcopenshell.util import placement,system
 from bsa.rectangular_tee_transitions import relative_placement
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');O=B/'constant-compound-core-candidate';S=B/'supported-transition-stages';review=json.loads((O/'review.json').read_text());newports=[]
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');O=B/'constant-compound-core-candidate';S=B/'supported-transition-stages';review=json.loads((O/'review.json').read_text());newports=[]
 def revise(source,target):
  m=ifcopenshell.open(str(source));obj=m.by_guid(review['source_guid']);local=ifcopenshell.open(str(O/'core/junction.ifc'));core=local.by_type('IfcDuctFitting')[0];body=obj.Representation.Representations[0];body.Items=[m.add(core.Representation.Representations[0].Items[0])];oldports={p.Name:p for p in system.get_ports(obj)};coreframes={p.Name:placement.get_local_placement(p.ObjectPlacement) for p in system.get_ports(core)};mapping=[]
  for row in review['cases']:

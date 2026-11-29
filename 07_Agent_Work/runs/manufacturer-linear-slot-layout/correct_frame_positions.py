@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from shapely.geometry import shape,Point
-base=Path(r'C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/manufacturer-linear-slot-layout');old=base/'column-bay-centres-balanced-services';out=base/'frame-b-clearance-corrected';out.mkdir(exist_ok=True);a=json.loads((old/'allocation.json').read_text());moves=[]
+base=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/manufacturer-linear-slot-layout');old=base/'column-bay-centres-balanced-services';out=base/'frame-b-clearance-corrected';out.mkdir(exist_ok=True);a=json.loads((old/'allocation.json').read_text());moves=[]
 for t in a['terminals']:
  if t['id'] in ['bay-1-2','bay-1-3']:
   shift=(-1 if t['id']=='bay-1-2' else 1)*.009525;t['center_m'][1]+=shift;assert shape(t['geometry']).covers(Point(t['center_m']));moves.append(dict(id=t['id'],shift_y_m=shift))

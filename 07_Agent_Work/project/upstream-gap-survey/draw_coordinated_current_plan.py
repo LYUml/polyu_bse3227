@@ -6,7 +6,7 @@ from shapely.geometry import LineString,box
 from shapely.strtree import STRtree
 from ezdxf.path import make_path
 from bsa.cad_text_layout import text_box
-P=Path('C:/Users/username/Desktop/polyu_bse3227');R=P/'07_Agent_Work/runs/logical-equipment-network';C=R/'stepped-cuff-joint-reviewed';O=R/'coordinated-current-plan';O.mkdir(exist_ok=False);source=C/'Supply Air Stepped Joint Candidate.ifc';m=ifcopenshell.open(str(source));old=R/'drawing/Supply Air Logical Network.dxf';doc=ezdxf.readfile(old);ms=doc.modelspace();integration=json.loads((R/'integration.json').read_text());joints=json.loads((C/'review.json').read_text())['records'];offset=np.array(json.loads((R/'drawing/projection.json').read_text())['common_xy_translation_m']);plenum_guids={x['plenum_guid'] for x in integration['records']};removed=0
+P=(Path.home() / 'Desktop/polyu_bse3227');R=P/'07_Agent_Work/runs/logical-equipment-network';C=R/'stepped-cuff-joint-reviewed';O=R/'coordinated-current-plan';O.mkdir(exist_ok=False);source=C/'Supply Air Stepped Joint Candidate.ifc';m=ifcopenshell.open(str(source));old=R/'drawing/Supply Air Logical Network.dxf';doc=ezdxf.readfile(old);ms=doc.modelspace();integration=json.loads((R/'integration.json').read_text());joints=json.loads((C/'review.json').read_text())['records'];offset=np.array(json.loads((R/'drawing/projection.json').read_text())['common_xy_translation_m']);plenum_guids={x['plenum_guid'] for x in integration['records']};removed=0
 for e in list(ms):
  if e.dxf.layer=='BSA_EQUIPMENT_ENVELOPE' and e.has_xdata('BSA_IFC') and any(t.value in plenum_guids for t in e.get_xdata('BSA_IFC')):ms.delete_entity(e);removed+=1
 assert removed==20

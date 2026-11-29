@@ -6,7 +6,7 @@ import ifcopenshell,ifcopenshell.geom
 import ezdxf
 from bsa.source_network_drawing import project
 from bsa.ifc_native import run as native
-ROOT=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work')
+ROOT=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work')
 RUN=ROOT/'runs/recentered-network-integrated'
 DRAW=RUN/'drawing'
 if DRAW.exists():raise ValueError('Fresh output required')

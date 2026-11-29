@@ -1,7 +1,7 @@
 from pathlib import Path
 import re,json,math,hashlib
 import numpy as np
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');c=B/'plenum-family-1-initialized-residence';time='0.25'
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');c=B/'plenum-family-1-initialized-residence';time='0.25'
 helper=(B/'check_residence_pressure_observers.py').read_text();exec(helper[helper.index('def block'):helper.index('results={}')])
 m=c/'constant/polyMesh'
 def body(path):

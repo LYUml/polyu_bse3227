@@ -5,7 +5,7 @@ from decimal import Decimal,localcontext
 import ezdxf
 from pypdf import PdfReader
 from shapely.geometry import shape,LineString,Polygon
-B=Path('C:/Users/username/Desktop/polyu_bse3227');R=B/'07_Agent_Work/runs';I=R/'course-refined-report-inputs'
+B=(Path.home() / 'Desktop/polyu_bse3227');R=B/'07_Agent_Work/runs';I=R/'course-refined-report-inputs'
 read=lambda p:json.loads(p.read_text());rows=lambda p:list(csv.DictReader(p.open(encoding='utf-8-sig')))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 allocation=read(I/'allocation.json');terms={t['id']:t for t in allocation['terminals']};centres=read(I/'vav-centres.json')

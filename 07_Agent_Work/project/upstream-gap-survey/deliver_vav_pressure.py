@@ -3,7 +3,7 @@ import hashlib
 import html
 import json
 from pathlib import Path
-ROOT=Path('C:/Users/username/Desktop/polyu_bse3227')
+ROOT=(Path.home() / 'Desktop/polyu_bse3227')
 RUN=ROOT/'07_Agent_Work/runs/vav-manufacturer-capacity'
 pressure=json.loads((RUN/'pressure-screen.json').read_text())
 capacity=json.loads((RUN/'capacity-screen.json').read_text())
@@ -31,6 +31,6 @@ evidence=dict(groups=20,evaluated_candidate_cases=len(pressure['records']),
 check=out.with_name('VAV_Manufacturer_Candidate_Check.json')
 assert not check.exists()
 check.write_text(json.dumps(evidence,indent=2))
-agent=Path('C:/Users/username/Desktop/building-services-agent')
+agent=(Path.home() / 'Desktop/building-services-agent')
 (agent/'docs/evidence/vav-manufacturer-candidates.json').write_text(json.dumps({k:v for k,v in evidence.items() if k!='rows'},indent=2))
 print('Published20 source-flow candidate rows; no total-pressure or equipment acceptance.')

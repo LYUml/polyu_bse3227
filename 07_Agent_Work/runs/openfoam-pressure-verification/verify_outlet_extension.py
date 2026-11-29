@@ -1,7 +1,7 @@
 from pathlib import Path
 import re,json,hashlib
 import numpy as np
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');s=B/'plenum-family-1-initialized-residence/constant/polyMesh';c=B/'plenum-family-1-outlet-extension-trial';m=c/'constant/polyMesh'
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/openfoam-pressure-verification');s=B/'plenum-family-1-initialized-residence/constant/polyMesh';c=B/'plenum-family-1-outlet-extension-trial';m=c/'constant/polyMesh'
 def body(path):
  t=path.read_text();mt=re.search(r'\n(\d+)\s*\n\(',t);assert mt;return int(mt[1]),t[mt.end():t.rfind(')')]
 def read(mesh):

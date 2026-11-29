@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 from decimal import Decimal
 
-ROOT=Path('C:/Users/username/Desktop/polyu_bse3227')
+ROOT=(Path.home() / 'Desktop/polyu_bse3227')
 RUN=ROOT/'07_Agent_Work/runs/vav-manufacturer-capacity'
 CAP=RUN/'capacity-screen.json'
 PRS=RUN/'pressure-screen.json'

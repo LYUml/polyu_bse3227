@@ -6,7 +6,7 @@ from ifcopenshell.util import placement,system
 from bsa.rectangular_transition import run
 from bsa.rectangular_tee_transitions import relative_placement
 from bsa.rectangular_tee_profiles import sections
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'recentered-supported-transition-network';O=B/'recentered-constant-height-network';O.mkdir(exist_ok=False);m=ifcopenshell.open(str(S/'Supply Network.ifc'));screen=json.loads((B/'recentered-constant-height-screen/review.json').read_text());cases=[]
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'recentered-supported-transition-network';O=B/'recentered-constant-height-network';O.mkdir(exist_ok=False);m=ifcopenshell.open(str(S/'Supply Network.ifc'));screen=json.loads((B/'recentered-constant-height-screen/review.json').read_text());cases=[]
 for row in screen['rows']:
  if not row['feasible']:continue
  obj=m.by_guid(row['guid']);branch=next(p for p in system.get_ports(obj) if p.Name=='branch');wall=obj.Representation.Representations[0].Items[0];main=wall.SecondOperand.FirstOperand;old=wall.SecondOperand.SecondOperand;w,h=old.SweptArea.XDim,old.SweptArea.YDim;H=main.SweptArea.YDim;oldframe=placement.get_local_placement(branch.ObjectPlacement);frame=oldframe.copy();frame[:3,3]-=frame[:3,2]*row['required_m'];name='case'+str(len(cases)+1)

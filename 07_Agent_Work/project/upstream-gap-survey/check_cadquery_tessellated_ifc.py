@@ -10,7 +10,7 @@ from ifcopenshell.util.element import replace_attribute
 from bsa.circular_geometry import configure
 from bsa.solid_clash import from_mesh
 
-RUN=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs/rect-round-cadquery')
+RUN=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs/rect-round-cadquery')
 spec=json.loads((RUN/'input.json').read_text());kernel=json.loads((RUN/'kernel/kernel-review.json').read_text())
 OUT=RUN/'native-tessellated';OUT.mkdir(exist_ok=False)
 reviews=[]

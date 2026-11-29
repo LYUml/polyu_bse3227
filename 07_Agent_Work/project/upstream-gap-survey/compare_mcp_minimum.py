@@ -7,8 +7,8 @@ from pathlib import Path
 from bsa.manufacturer_adpi import catalogue,screen
 from bsa.terminal_performance import calculate
 
-ROOT=Path('C:/Users/username/Desktop/polyu_bse3227')
-AGENT=Path('C:/Users/username/Desktop/building-services-agent')
+ROOT=(Path.home() / 'Desktop/polyu_bse3227')
+AGENT=(Path.home() / 'Desktop/building-services-agent')
 WORK=ROOT/'07_Agent_Work'
 RUN=WORK/'runs/kselect-mcp-existing-minimum'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

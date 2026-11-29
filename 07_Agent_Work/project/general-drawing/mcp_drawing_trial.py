@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import timedelta
 from mcp import ClientSession,StdioServerParameters
 from mcp.client.stdio import stdio_client
-ROOT=Path('C:/Users/username/Desktop/building-services-agent');B=Path('C:/Users/username/Desktop/polyu_bse3227')
+ROOT=(Path.home() / 'Desktop/building-services-agent');B=(Path.home() / 'Desktop/polyu_bse3227')
 async def main():
  params=StdioServerParameters(command=sys.executable,args=['-m','bsa.mcp_server','--autocad','C:/Program Files/Autodesk/AutoCAD 2027/accoreconsole.exe'],cwd=str(ROOT),env={**os.environ,'BSA_PROJECT_ROOT':str(B)})
  async with stdio_client(params) as streams:

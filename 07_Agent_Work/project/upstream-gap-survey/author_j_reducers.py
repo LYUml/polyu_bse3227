@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np,ifcopenshell,ifcopenshell.api as api,ifcopenshell.geom as geom
 from bsa.solid_clash import from_mesh
 from bsa.circular_geometry import configure
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'j-outlet-candidate';O=B/'j-outlet-reducer-candidate-verified';O.mkdir(exist_ok=False)
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');S=B/'j-outlet-candidate';O=B/'j-outlet-reducer-candidate-verified';O.mkdir(exist_ok=False)
 source=S/'geometry/model.ifc';m=ifcopenshell.open(str(source));before={e.id():str(e) for e in m};x=json.loads((S/'review.json').read_text());context=m.by_id(10);storey=m.by_type('IfcBuildingStorey')[0]
 D1=.254;D2=.2032;g=.0008;c=.05;angle=15.;L=(D1-D2)/2/math.tan(math.radians(angle/2));total=L+2*c
 points=[(D1/2+g,0.),(D1/2+g,c),(D2/2+g,c+L),(D2/2+g,total),(D2/2,total),(D2/2,c+L),(D1/2,c),(D1/2,0.)]

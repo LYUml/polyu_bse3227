@@ -6,7 +6,7 @@ import ifcopenshell,ifcopenshell.geom
 from bsa.solid_clash import overlaps
 from bsa.box_geometry import box_mesh
 
-ROOT=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs')
+ROOT=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs')
 RUN=ROOT/'vav-finite-placement'
 report=json.loads((RUN/'placement.json').read_text())
 IFC=RUN/'model.ifc'

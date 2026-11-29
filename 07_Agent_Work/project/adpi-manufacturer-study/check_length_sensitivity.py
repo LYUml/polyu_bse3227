@@ -2,7 +2,7 @@ from pathlib import Path
 import json,hashlib
 from bsa.manufacturer_adpi import catalogue,screen
 from bsa.terminal_performance import calculate
-P=Path('C:/Users/username/Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs'
+P=(Path.home() / 'Desktop/polyu_bse3227');B=P/'07_Agent_Work/runs'
 d=json.loads((B/'manufacturer-adpi-comparison/comparison.json').read_text());s=d['scenarios'][0]
 curves=json.loads((B/'manufacturer-adpi-native-curves/curves.json').read_text());rows=catalogue(Path(d['performance_pdf']))['8']
 alloc=json.loads((Path(d['workflow'])/'air-allocation/allocation.json').read_text()) if (Path(d['workflow'])/'air-allocation/allocation.json').exists() else None

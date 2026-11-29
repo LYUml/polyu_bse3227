@@ -5,7 +5,7 @@ from pathlib import Path
 from bsa.air_layout_study import evaluate_variant
 from shapely.geometry import shape, Point
 
-B=Path('C:/Users/username/Desktop/polyu_bse3227')
+B=(Path.home() / 'Desktop/polyu_bse3227')
 P=B/'07_Agent_Work/project'
 R=B/'07_Agent_Work/runs/course-diffuser-position-screen'
 R.mkdir(exist_ok=False)

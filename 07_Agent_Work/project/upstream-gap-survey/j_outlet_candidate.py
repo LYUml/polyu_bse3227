@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np,ifcopenshell,ezdxf
 from ifcopenshell.util.placement import get_local_placement
 from bsa.obstacle_boxes import append
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'sourced-inlet-network';O=B/'j-outlet-candidate';O.mkdir(exist_ok=False)
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'sourced-inlet-network';O=B/'j-outlet-candidate';O.mkdir(exist_ok=False)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 source=R/'equipment-space/model.ifc';m=ifcopenshell.open(str(source));s=json.loads((R/'equipment-space/sync-review.json').read_text());groups=json.loads((B/'recentered-vav-connection-schedule/connections.json').read_text())['groups'];g={x['id']:x for x in groups}
 dxf=B/'vav-recenter-friction-compensated/delivery/native/reopened/source-export.dxf';d=ezdxf.readfile(dxf);assert d.units==4

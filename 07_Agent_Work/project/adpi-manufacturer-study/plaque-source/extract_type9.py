@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-ROOT=Path('C:/Users/username/Desktop/building-services-agent')
+ROOT=(Path.home() / 'Desktop/building-services-agent')
 SOURCE_SHA='f98aa9ded59150e157c83d5c5114faaa1a24c185928709ffe5d60c9b2f607988'
 
 

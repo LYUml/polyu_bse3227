@@ -8,7 +8,7 @@ from bsa.round_reducer_quantities import calculate as reducer_read
 from bsa.solid_clash import from_mesh,overlaps
 from bsa.duct_fitting_chain import value
 from outlet_native_batches import Cache,body,bounds,key,matrix
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'three-dimensional-outlet-candidate';O=R/'bounded-native-reviewed';O.mkdir(exist_ok=False);p=R/'Supply and Three Dimensional Outlet Candidate.ifc';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();before=sha(p);m=ifcopenshell.open(str(p));review=json.loads((R/'review.json').read_text());cache=Cache(O/'mesh-cache');checks=[];canonical={};ro=.2032/2+.0008
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'three-dimensional-outlet-candidate';O=R/'bounded-native-reviewed';O.mkdir(exist_ok=False);p=R/'Supply and Three Dimensional Outlet Candidate.ifc';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();before=sha(p);m=ifcopenshell.open(str(p));review=json.loads((R/'review.json').read_text());cache=Cache(O/'mesh-cache');checks=[];canonical={};ro=.2032/2+.0008
 for route in review['records']:
  for piece in route['pieces']:
   obj=m.by_guid(piece['guid']);g=straight_wall(obj) if piece['kind']=='straight' else calculate(obj);L=g['length_m'] if piece['kind']=='straight' else g['centreline_length_m'];assert math.isclose(L,piece['length_m'],rel_tol=1e-8);h=key(obj);w=matrix(obj);ports=system.get_ports(obj);frames={p.Name:np.linalg.inv(w)@placement.get_local_placement(p.ObjectPlacement) for p in ports}

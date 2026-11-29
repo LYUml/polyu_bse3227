@@ -3,7 +3,7 @@ from pathlib import Path
 import ifcopenshell,numpy as np
 from ifcopenshell.util import system,placement
 from bsa.source_tee_network import snapshot
-B=Path('C:/Users/username/Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'equal-cross-compound-core-candidate';S=B/'supported-transition-stages';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();h=sha(R/'Supply Network.ifc');review=json.loads((R/'review.json').read_text());integ=json.loads((R/'integration.json').read_text());old=ifcopenshell.open(str(S/'Supply Network.ifc'));m=ifcopenshell.open(str(R/'Supply Network.ifc'));a,_=snapshot([S/'Supply Network.ifc']);b,_=snapshot([R/'Supply Network.ifc']);changed={review['source_guid'],*[r['adjacent_straight_guid'] for r in review['cases']]};unchanged=set(a['objects'])-changed;assert len(unchanged)==153;assert all(a['objects'][g]==b['objects'][g] for g in unchanged)
+B=(Path.home() / 'Desktop/polyu_bse3227/07_Agent_Work/runs');R=B/'equal-cross-compound-core-candidate';S=B/'supported-transition-stages';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();h=sha(R/'Supply Network.ifc');review=json.loads((R/'review.json').read_text());integ=json.loads((R/'integration.json').read_text());old=ifcopenshell.open(str(S/'Supply Network.ifc'));m=ifcopenshell.open(str(R/'Supply Network.ifc'));a,_=snapshot([S/'Supply Network.ifc']);b,_=snapshot([R/'Supply Network.ifc']);changed={review['source_guid'],*[r['adjacent_straight_guid'] for r in review['cases']]};unchanged=set(a['objects'])-changed;assert len(unchanged)==153;assert all(a['objects'][g]==b['objects'][g] for g in unchanged)
 for g,r in a['ports'].items():
  if r==b['ports'].get(g):continue
  owner=system.get_port_element(old.by_guid(g));assert owner.GlobalId in changed
