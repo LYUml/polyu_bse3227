@@ -4,9 +4,9 @@ BSE3227: HVACR 1
 
 **Group 7**
 
-Anonymous Anonymous  ·   Anonymous Anonymous  ·   Anonymous Anonymous
 
-Anonymous Anonymous  ·   Anonymous Anonymous
+
+
 
 ## 1. Introduction and design basis
 
